@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: XT WooCommerce Variation Swatches\n"
-"POT-Creation-Date: 2020-12-10 12:15-0500\n"
+"POT-Creation-Date: 2021-07-07 23:05-0400\n"
 "PO-Revision-Date: 2020-01-29 17:05-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -26,21 +26,21 @@ msgstr ""
 msgid "Swatch Style"
 msgstr ""
 
-#: admin/class-admin-product.php:50 admin/customizer/fields/swatch-color.php:37
-#: admin/customizer/fields/swatch-image.php:37
-#: admin/customizer/fields/swatch-label.php:37
+#: admin/class-admin-product.php:50 admin/customizer/fields/swatch-color.php:18
+#: admin/customizer/fields/swatch-image.php:18
+#: admin/customizer/fields/swatch-label.php:18
 msgid "Square"
 msgstr ""
 
-#: admin/class-admin-product.php:51 admin/customizer/fields/swatch-color.php:38
-#: admin/customizer/fields/swatch-image.php:38
-#: admin/customizer/fields/swatch-label.php:38
+#: admin/class-admin-product.php:51 admin/customizer/fields/swatch-color.php:19
+#: admin/customizer/fields/swatch-image.php:19
+#: admin/customizer/fields/swatch-label.php:19
 msgid "Circle"
 msgstr ""
 
-#: admin/class-admin-product.php:52 admin/customizer/fields/swatch-color.php:39
-#: admin/customizer/fields/swatch-image.php:39
-#: admin/customizer/fields/swatch-label.php:39
+#: admin/class-admin-product.php:52 admin/customizer/fields/swatch-color.php:20
+#: admin/customizer/fields/swatch-image.php:20
+#: admin/customizer/fields/swatch-label.php:20
 msgid "Rounded"
 msgstr ""
 
@@ -50,28 +50,25 @@ msgid "Swatch Tooltip"
 msgstr ""
 
 #: admin/class-admin-product.php:63 admin/class-admin.php:573
-#: admin/customizer/fields/swatch-color.php:21
-#: admin/customizer/fields/swatch-color.php:244
-#: admin/customizer/fields/swatch-image.php:21
-#: admin/customizer/fields/swatch-image.php:69
-#: admin/customizer/fields/swatch-image.php:267
-#: admin/customizer/fields/swatch-label.php:21
-#: admin/customizer/fields/swatch-label.php:420
+#: admin/customizer/fields/swatch-color.php:176
+#: admin/customizer/fields/swatch-image.php:43
+#: admin/customizer/fields/swatch-image.php:199
+#: admin/customizer/fields/swatch-label.php:419
 msgid "Disabled"
 msgstr ""
 
 #: admin/class-admin-product.php:64 admin/class-admin.php:574
-#: admin/customizer/fields/swatch-color.php:245
-#: admin/customizer/fields/swatch-image.php:268
-#: admin/customizer/fields/swatch-label.php:421
+#: admin/customizer/fields/swatch-color.php:177
+#: admin/customizer/fields/swatch-image.php:200
+#: admin/customizer/fields/swatch-label.php:420
 msgid "Text"
 msgstr ""
 
 #: admin/class-admin-product.php:65 admin/class-admin-product.php:346
 #: admin/class-admin-product.php:384 admin/class-admin.php:575
-#: admin/customizer/fields/swatch-color.php:246
-#: admin/customizer/fields/swatch-image.php:269
-#: admin/customizer/fields/swatch-label.php:422 class-core.php:53
+#: admin/customizer/fields/swatch-color.php:178
+#: admin/customizer/fields/swatch-image.php:201
+#: admin/customizer/fields/swatch-label.php:421 class-core.php:53
 msgid "Image"
 msgstr ""
 
@@ -247,52 +244,35 @@ msgstr ""
 msgid "Select none"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:13
-msgid "Color Dropdown Mode"
-msgstr ""
-
-#: admin/customizer/fields/swatch-color.php:14
-msgid ""
-"Display color dropdown instead of swatches. Useful if attribute has a lot of "
-"options "
-msgstr ""
-
-#: admin/customizer/fields/swatch-color.php:22
-#: admin/customizer/fields/swatch-image.php:22
-#: admin/customizer/fields/swatch-image.php:70
-#: admin/customizer/fields/swatch-label.php:22
-msgid "Enabled"
-msgstr ""
-
-#: admin/customizer/fields/swatch-color.php:30
+#: admin/customizer/fields/swatch-color.php:11
 msgid "Color Swatch Style"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:60
+#: admin/customizer/fields/swatch-color.php:34
 msgid "Color Swatch Width"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:108
+#: admin/customizer/fields/swatch-color.php:75
 msgid "Color Swatch Height"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:140
+#: admin/customizer/fields/swatch-color.php:100
 msgid "Color Swatch Inner Padding"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:168
+#: admin/customizer/fields/swatch-color.php:121
 msgid "Color Swatch Border Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:191
+#: admin/customizer/fields/swatch-color.php:137
 msgid "Color Swatch Hover Border Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:214
+#: admin/customizer/fields/swatch-color.php:153
 msgid "Color Swatch Selected Border Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:237
+#: admin/customizer/fields/swatch-color.php:169
 msgid "Color Swatch Tooltip"
 msgstr ""
 
@@ -311,6 +291,9 @@ msgstr ""
 #: admin/customizer/fields/swatch-general.php:407
 #: admin/customizer/fields/swatch-general.php:419
 #: admin/customizer/fields/swatch-general.php:445
+#: admin/customizer/fields/swatch-global.php:24
+#: admin/customizer/fields/swatch-label.php:41
+#: admin/customizer/fields/swatch-label.php:65
 #: admin/customizer/fields/swatch-styling.php:80
 msgid "No"
 msgstr ""
@@ -326,6 +309,9 @@ msgstr ""
 #: admin/customizer/fields/swatch-general.php:408
 #: admin/customizer/fields/swatch-general.php:420
 #: admin/customizer/fields/swatch-general.php:446
+#: admin/customizer/fields/swatch-global.php:25
+#: admin/customizer/fields/swatch-label.php:42
+#: admin/customizer/fields/swatch-label.php:66
 #: admin/customizer/fields/swatch-styling.php:81
 msgid "Yes"
 msgstr ""
@@ -532,122 +518,129 @@ msgid ""
 "loading them all at once."
 msgstr ""
 
-#: admin/customizer/fields/swatch-image.php:13
-msgid "Image Dropdown Mode"
+#: admin/customizer/fields/swatch-global.php:20
+msgid "Hide out of stock variations"
 msgstr ""
 
-#: admin/customizer/fields/swatch-image.php:14
+#: admin/customizer/fields/swatch-global.php:21
 msgid ""
-"Display image dropdown instead of swatches. Useful if attribute has a lot of "
-"options "
+"If a variation is out of stock, it will either be hidden, blurred or blurred "
+"& crossed depending on the selected \"Disabled Attribute Behavior\" option "
+"within the \"Look & Feel\" section."
 msgstr ""
 
-#: admin/customizer/fields/swatch-image.php:30
+#: admin/customizer/fields/swatch-image.php:11
 msgid "Image Swatch Style"
 msgstr ""
 
-#: admin/customizer/fields/swatch-image.php:62
+#: admin/customizer/fields/swatch-image.php:36
 msgid "Image Swatch Caption"
 msgstr ""
 
-#: admin/customizer/fields/swatch-image.php:63
+#: admin/customizer/fields/swatch-image.php:37
 msgid ""
 "If active, make sure the swatch size is big enough to show the caption. The "
 "caption font size will scale dynamically based on the swatch size. If your "
 "captions are too long, it's better to enable the tooltip instead."
 msgstr ""
 
-#: admin/customizer/fields/swatch-image.php:86
+#: admin/customizer/fields/swatch-image.php:44
+msgid "Enabled"
+msgstr ""
+
+#: admin/customizer/fields/swatch-image.php:53
 msgid "Image Swatch Size"
 msgstr ""
 
-#: admin/customizer/fields/swatch-image.php:163
+#: admin/customizer/fields/swatch-image.php:123
 msgid "Image Swatch Inner Padding"
 msgstr ""
 
-#: admin/customizer/fields/swatch-image.php:191
+#: admin/customizer/fields/swatch-image.php:144
 msgid "Image Swatch Border Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-image.php:214
+#: admin/customizer/fields/swatch-image.php:160
 msgid "Image Swatch Hover Border Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-image.php:237
+#: admin/customizer/fields/swatch-image.php:176
 msgid "Image Swatch Selected Border Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-image.php:260
+#: admin/customizer/fields/swatch-image.php:192
 msgid "Image Swatch Tooltip"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:13
-msgid "Label Dropdown Mode"
-msgstr ""
-
-#: admin/customizer/fields/swatch-label.php:14
-msgid ""
-"Display label dropdown instead of swatches. Useful if attribute has a lot of "
-"options "
-msgstr ""
-
-#: admin/customizer/fields/swatch-label.php:30
+#: admin/customizer/fields/swatch-label.php:11
 msgid "Label Swatch Style"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:60
-msgid "Label Max Swatch Per Row"
+#: admin/customizer/fields/swatch-label.php:34
+msgid "Label Swatch Flex Mode"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:61
-msgid "How many labels would you like to display per row."
+#: admin/customizer/fields/swatch-label.php:58
+msgid "Stretch Label Swatch"
+msgstr ""
+
+#: admin/customizer/fields/swatch-label.php:87
+msgid "Max Swatches Per Row"
 msgstr ""
 
 #: admin/customizer/fields/swatch-label.php:88
+msgid "How many swatches would you like to display per row."
+msgstr ""
+
+#: admin/customizer/fields/swatch-label.php:115
+msgid "Label Swatch Min Width"
+msgstr ""
+
+#: admin/customizer/fields/swatch-label.php:164
 msgid "Label Swatch Height"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:161
+#: admin/customizer/fields/swatch-label.php:230
 msgid "Label Swatch Font Size"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:212
+#: admin/customizer/fields/swatch-label.php:274
 msgid "Label Swatch Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:234
+#: admin/customizer/fields/swatch-label.php:289
 msgid "Label Swatch Hover Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:256
+#: admin/customizer/fields/swatch-label.php:304
 msgid "Label Swatch Selected Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:278
+#: admin/customizer/fields/swatch-label.php:319
 msgid "Label Swatch Background"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:300
+#: admin/customizer/fields/swatch-label.php:334
 msgid "Label Swatch Hover Background"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:322
+#: admin/customizer/fields/swatch-label.php:349
 msgid "Label Swatch Selected Background"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:344
+#: admin/customizer/fields/swatch-label.php:364
 msgid "Label Swatch Border Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:367
+#: admin/customizer/fields/swatch-label.php:380
 msgid "Label Swatch Hover Border Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:390
+#: admin/customizer/fields/swatch-label.php:396
 msgid "Label Swatch Selected Border Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-label.php:413
+#: admin/customizer/fields/swatch-label.php:412
 msgid "Label Swatch Tooltip"
 msgstr ""
 
@@ -785,24 +778,19 @@ msgstr ""
 msgid "Swatch Tooltip Text Color"
 msgstr ""
 
-#: public/class-public.php:591 public/class-public.php:593
-#, php-format
-msgid "Select %s"
-msgstr ""
-
-#: public/functions-woocommerce.php:55
+#: public/functions-woocommerce.php:56
 msgid "This item is currently unavailable."
 msgstr ""
 
-#: public/templates/composite-variable.php:51
+#: public/templates/composite-variable.php:60
 msgid "Required option"
 msgstr ""
 
-#: public/templates/variable.php:80
+#: public/templates/variable.php:84
 msgid "This product is currently out of stock and unavailable."
 msgstr ""
 
-#: public/templates/variable.php:110 public/templates/variable.php:133
+#: public/templates/variable.php:114 public/templates/variable.php:137
 msgid "Clear"
 msgstr ""
 

@@ -84,8 +84,6 @@
         self.auto_select_on_select = self.$swatches_wrap.hasClass("xt_woovs-auto-select-on-select");
 
         self.tooltip_enabled = false;
-        self.generated = {};
-        self.out_of_stock = {};
 
         // Add a reverse reference to the DOM object
 
@@ -471,7 +469,7 @@
                     selects = [];
 
                 options.each(function () {
-                    if ($(this).val() !== '') {
+                    if ($(this).val() !== '' && !$(this).prop('disabled')) {
 
                         selects.push($(this).val());
                         selected = current ? current.val() : eq.val();
@@ -508,7 +506,7 @@
                             }else{
 
                                 // remove both disabled and selected class
-                                $(this).removeClass('xt_woovs-disabled xt_woovs-selected');
+                                $(this).removeClass('xt_woovs-selected');
                             }
 
                         }
@@ -623,6 +621,7 @@
 
             self.$form.find( '.reset_variations' ).removeClass( 'xt_woovs-reset-visible' );
             self.$form.trigger('xt_woovs_reset_data');
+            self.$form.trigger('woocommerce_variation_has_changed');
         };
 
         self.events.onTooltipEnter = function(e){

@@ -11,7 +11,7 @@
  * Plugin Name: XT WooCommerce Variation Swatches
  * Plugin URI:  https://xplodedthemes.com/products/woo-variation-swatches/
  * Description: A WooCommerce extension that transforms variation dropdowns to beautiful color, image or label swatches. Image swatches will automatically be applied for variation color attributes that contains an image.
- * Version:     1.7.2
+ * Version:     1.7.3
  * WC requires at least: 3.0.0
  * WC tested up to: 5.4
  * Author:      XplodedThemes
@@ -35,7 +35,7 @@ $market = (strpos($market, 'XT_MARKET') !== false) ? 'freemius' : $market;
 $market = (defined('XT_MARKET')) ? XT_MARKET : $market;
 
 $xt_woovs_plugin = array(
-    'version'       => '1.7.2',
+    'version'       => '1.7.3',
     'name'          => esc_html__('XT WooCommerce Variation Swatches', 'xt-woo-variation-swatches'),
     'menu_name'     => esc_html__('Woo Variation Swatches', 'xt-woo-variation-swatches'),
 	'url'          => 'https://xplodedthemes.com/products/woo-variation-swatches/',
@@ -62,13 +62,18 @@ $xt_woovs_plugin = array(
 	'dependencies' => array(
         array(
             'name'  => 'WooCommerce',
-            'class' => 'WooCommerce'
+            'class' => 'WooCommerce',
+            'slug'  => 'woocommerce'
         )
 	),
     'conflicts' => array(
         array(
             'name'  => 'Variation Swatches for WooCommerce',
             'path'  => 'woo-variation-swatches/woo-variation-swatches.php',
+        ),
+        array(
+            'name'  => 'Variation Swatches for WooCommerce - Pro',
+            'path'  => 'woo-variation-swatches-pro/woo-variation-swatches-pro.php',
         )
     ),
     'file'          => __FILE__

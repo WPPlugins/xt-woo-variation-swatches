@@ -277,9 +277,18 @@ class XT_Woo_Variation_Swatches_Public
     
     public function woocommerce_ajax_variation_threshold( $qty )
     {
+        
         if ( $this->enabled() ) {
-            $qty = xt_woovs_option( 'ajax_variation_threshold', $qty );
+            $disable_threshold = xt_woovs_option_bool( 'disable_ajax_variation_threshold', false );
+            
+            if ( $disable_threshold ) {
+                $qty = 9999999999;
+            } else {
+                $qty = xt_woovs_option( 'ajax_variation_threshold', $qty );
+            }
+        
         }
+        
         return $qty;
     }
     
