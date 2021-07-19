@@ -562,15 +562,15 @@ if(!class_exists('XT_Framework_Customizer')) {
                     $section['panel'] = '';
                 }
 
-                $is_default_section = empty($section['panel']);
+                $is_default_section = empty($section['panel']) && $is_default_panel;
 
                 if(
                     !$is_default_section &&
                     !$has_no_panels &&
                     !$has_one_panel &&
                     (
-                            empty($section['panel']) ||
-                            (!empty($panel) && $section['panel'] !== $panel['id']))
+                        empty($section['panel']) ||
+                        (!empty($panel) && $section['panel'] !== $panel['id']))
                     ) {
 				    continue;
 			    }

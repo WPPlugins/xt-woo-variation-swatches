@@ -853,8 +853,9 @@ class XT_Woo_Variation_Swatches_Public
         }
         $tooltip_class = '';
         $tooltip_value = '';
+        $show_caption = false;
         return sprintf(
-            '<li class="swatch swatch-color swatch-%s %s %s %s" title="%s" data-value="%s" data-tooltip_type="%s" data-tooltip_value="%s"><span class="swatch-inner swatch-color-inner"><span class="swatch-color-inner-inner" style="background-color:%s;"></span></span></li>',
+            '<li class="swatch swatch-color swatch-%s %s %s %s" title="%s" data-value="%s" data-tooltip_type="%s" data-tooltip_value="%s">%s<span class="swatch-inner swatch-color-inner"><span class="swatch-color-inner-inner" style="background-color:%s;"></span></span>%s</li>',
             esc_attr( $slug ),
             esc_attr( $selected ),
             esc_attr( $style ),
@@ -863,7 +864,9 @@ class XT_Woo_Variation_Swatches_Public
             esc_attr( $slug ),
             esc_attr( $tooltip ),
             esc_attr( $tooltip_value ),
-            esc_attr( $color )
+            ( $show_caption ? '<figure>' : '' ),
+            esc_attr( $color ),
+            ( $show_caption ? '<figcaption>' . esc_attr( ucfirst( $name ) ) . '</figcaption></figure>' : '' )
         );
     }
     

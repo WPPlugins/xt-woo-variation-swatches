@@ -157,6 +157,14 @@ class XT_Woo_Variation_Swatches_Admin
                 'panel' => $type,
                 'icon'  => 'dashicons-admin-settings',
             );
+            if ( $type === 'archives' ) {
+                $sections[] = array(
+                    'id'    => $type . '-swatch-display',
+                    'title' => esc_html__( 'Display Settings', 'xt-woo-variation-swatches' ),
+                    'panel' => $type,
+                    'icon'  => 'dashicons-ellipsis',
+                );
+            }
             $sections[] = array(
                 'id'    => $type . '-swatch-label',
                 'title' => esc_html__( 'Label Swatch Settings', 'xt-woo-variation-swatches' ),
@@ -194,6 +202,9 @@ class XT_Woo_Variation_Swatches_Admin
             $page_prefix = '.xt_woovs-' . $type;
             require $this->core->plugin_path( 'admin/customizer/fields', 'swatch-general.php' );
             require $this->core->plugin_path( 'admin/customizer/fields', 'swatch-styling.php' );
+            if ( $type === 'archives' ) {
+                require $this->core->plugin_path( 'admin/customizer/fields', 'swatch-display.php' );
+            }
             require $this->core->plugin_path( 'admin/customizer/fields', 'swatch-label.php' );
             require $this->core->plugin_path( 'admin/customizer/fields', 'swatch-color.php' );
             require $this->core->plugin_path( 'admin/customizer/fields', 'swatch-image.php' );

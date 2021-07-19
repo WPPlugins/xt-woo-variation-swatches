@@ -44,9 +44,19 @@ if ( $type === 'archives' && $this->core->access_manager()->can_use_premium_code
         'value_pattern' => '$px',
     ),
         array(
+        'element'       => $element_prefix . ' .xt_woovs-swatches .swatch.swatch-color figcaption',
+        'property'      => 'font-size',
+        'value_pattern' => 'calc($px * 0.25)',
+    ),
+        array(
         'element'       => $element_prefix . ' .xt_woovs-swatches.xt_woovs-featured-2 .swatch.swatch-color .swatch-inner',
         'property'      => 'width',
         'value_pattern' => 'calc($px * 1.2)',
+    ),
+        array(
+        'element'       => $element_prefix . ' .xt_woovs-swatches.xt_woovs-featured-2 .swatch.swatch-color figcaption',
+        'property'      => 'font-size',
+        'value_pattern' => 'calc(($px * 1.2) * 0.25)',
     ),
         array(
         'element'       => $element_prefix . ' .xt_woovs-swatches.xt_woovs-featured-3 .swatch.swatch-color .swatch-inner',
@@ -54,14 +64,29 @@ if ( $type === 'archives' && $this->core->access_manager()->can_use_premium_code
         'value_pattern' => 'calc($px * 1.5)',
     ),
         array(
+        'element'       => $element_prefix . ' .xt_woovs-swatches.xt_woovs-featured-3 .swatch.swatch-color figcaption',
+        'property'      => 'width',
+        'value_pattern' => 'calc(($px * 1.5) * 0.25)',
+    ),
+        array(
         'element'       => $element_prefix . ' .xt_woovs-swatches.xt_woovs-featured-4 .swatch.swatch-color .swatch-inner',
         'property'      => 'width',
         'value_pattern' => 'calc($px * 1.8)',
     ),
         array(
+        'element'       => $element_prefix . ' .xt_woovs-swatches.xt_woovs-featured-4 .swatch.swatch-color figcaption',
+        'property'      => 'width',
+        'value_pattern' => 'calc(($px * 1.8) * 0.25)',
+    ),
+        array(
         'element'       => $element_prefix . ' .xt_woovs-swatches.xt_woovs-featured-5 .swatch.swatch-color .swatch-inner',
         'property'      => 'width',
         'value_pattern' => 'calc($px * 2.1)',
+    ),
+        array(
+        'element'       => $element_prefix . ' .xt_woovs-swatches.xt_woovs-featured-5 .swatch.swatch-color figcaption',
+        'property'      => 'width',
+        'value_pattern' => 'calc(($px * 2.1) * 0.25)',
     )
     ),
     );

@@ -160,10 +160,6 @@ body {
 		.swatch-image-inner{
 			width:100%!important;
 		}
-		figcaption {
-			overflow: hidden;
-			padding: 5px 0 5px;
-		}
 	}
 
 	.swatch-color,
@@ -172,6 +168,11 @@ body {
 		height: initial;
 		line-height: initial;
 		vertical-align: top;
+
+		figcaption {
+			overflow: hidden;
+			padding: 5px 0 5px;
+		}
 
 		&.xt_woovs-round .swatch-inner{
 			&,

@@ -6,8 +6,8 @@ Author: XplodedThemes
 Author URI: https://www.xplodedthemes.com
 Tags: woocommerce, variation swatches, color swatches, image swatches, label swatches, product attributes, smart variation swatches, variation swatches for woocommerce
 Requires at least: 4.6
-Tested up to: 5.7
-Stable tag: 1.7.3
+Tested up to: 5.8
+Stable tag: 1.7.4
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -97,9 +97,11 @@ Installing "Woo Variation Swatches" can be done by following these steps:
 
 == Changelog ==
 
-#### V.1.7.3 - 08.07.2021
-- **new**: Added global option to Hide out of stock variations. If a variation is out of stock, it will either be hidden, blurred or blurred & crossed depending on the selected "Disabled Attribute Behavior" option within the "Look & Feel" section.
+#### V.1.7.4 - 08.07.2021
+- **new**: **pro** Added global option to Hide out of stock variations. If a variation is out of stock, it will either be hidden, blurred or blurred & crossed depending on the selected "Disabled Attribute Behavior" option within the "Look & Feel" section.
+- **new**: **pro** Added new **Color Swatch Caption** option same as **Image Swatch Caption**. The attribute value will be displayed below each swatch and the font size will automatically be adjusted based on the swatch size.
 - **new**: Added global option to completely disable Ajax Variation Threshold
+- **enhance**: Moved Catalog Mode and Display Settings into a separate section within the customizer.
 
 #### V.1.7.2 - 28.06.2021
 - **support**: CodeCanyon version has been retired, and will no longer be maintained or updated. License migration required. More Info: **https://xplodedthemes.com/codecanyon-license-migration/**
