@@ -2,45 +2,30 @@
 	&.xt_woovs-behavior-blur-cross {
 		.xt_woovs-swatches {
 			.swatch:not(.radio-swatch).xt_woovs-disabled {
-				cursor: not-allowed;
-				pointer-events: none;
-				position: relative;
-				.xtfw-no-touchevents &:hover {
+
+				&.swatch-image .swatch-inner,
+				&.swatch-color .swatch-inner,
+				&.swatch-label {
 					cursor: not-allowed;
 					pointer-events: none;
 					position: relative;
-					overflow: hidden;
+
+					.xtfw-no-touchevents &:hover {
+						cursor: not-allowed;
+						pointer-events: none;
+						position: relative;
+						overflow: hidden;
+
+						img, span {
+							opacity: 0.4;
+						}
+					}
+
 					img, span {
 						opacity: 0.4;
 					}
-				}
-				img, span {
-					opacity: 0.4;
-				}
-				&:after, &:before {
-					position: absolute;
-					content: " " !important;
-					width: 100%;
-					height: 1px;
-					background: red !important;
-					left: 0;
-					right: 0;
-					bottom: 0;
-					top: 50%;
-					visibility: visible;
-					opacity: 1;
-					border: 0;
-					margin: 0 !important;
-					padding: 0 !important;
-					min-width: auto;
-					-webkit-transform-origin: center;
-					transform-origin: center;
-					z-index: 0;
-					opacity: 0.7;
-				}
-				.xtfw-no-touchevents &:hover {
-					&:after, 
-					&:before {
+
+					&:after, &:before {
 						position: absolute;
 						content: " " !important;
 						width: 100%;
@@ -59,17 +44,44 @@
 						-webkit-transform-origin: center;
 						transform-origin: center;
 						z-index: 0;
+						opacity: 0.7;
 					}
-				}
-				&:before, 
-				.xtfw-no-touchevents &:hover:before {
-					-webkit-transform: rotate(45deg);
-					transform: rotate(45deg);
-				}
-				&:after, 
-				.xtfw-no-touchevents &:hover:after {
-					-webkit-transform: rotate(-45deg);
-					transform: rotate(-45deg);
+
+					.xtfw-no-touchevents &:hover {
+						&:after,
+						&:before {
+							position: absolute;
+							content: " " !important;
+							width: 100%;
+							height: 1px;
+							background: red !important;
+							left: 0;
+							right: 0;
+							bottom: 0;
+							top: 50%;
+							visibility: visible;
+							opacity: 1;
+							border: 0;
+							margin: 0 !important;
+							padding: 0 !important;
+							min-width: auto;
+							-webkit-transform-origin: center;
+							transform-origin: center;
+							z-index: 0;
+						}
+					}
+
+					&:before,
+					.xtfw-no-touchevents &:hover:before {
+						-webkit-transform: rotate(45deg);
+						transform: rotate(45deg);
+					}
+
+					&:after,
+					.xtfw-no-touchevents &:hover:after {
+						-webkit-transform: rotate(-45deg);
+						transform: rotate(-45deg);
+					}
 				}
 			}
 

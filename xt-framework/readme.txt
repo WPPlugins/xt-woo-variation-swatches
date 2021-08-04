@@ -16,6 +16,9 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.1.9.0 - 04.08.2021
+- **fix**: Minor customizer fixes
+
 #### V.1.8.9 - 08.07.2021
 - **fix**: Minor customizer fixes
 

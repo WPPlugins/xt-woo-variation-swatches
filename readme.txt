@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce, variation swatches, color swatches, image swatches, label swatches, product attributes, smart variation swatches, variation swatches for woocommerce
 Requires at least: 4.6
 Tested up to: 5.8
-Stable tag: 1.7.4
+Stable tag: 1.7.5
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -96,6 +96,11 @@ Installing "Woo Variation Swatches" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.1.7.5 - 04.08.2021
+- **fix**: CSS fixes for out of stock / unavailable variations (cross blur)
+- **fix**: Fix outdated "shipping.php" template warning in woocommerce status report
+- **fix**: XT Framework customizer CSS fixes
 
 #### V.1.7.4 - 08.07.2021
 - **new**: **pro** Added global option to Hide out of stock variations. If a variation is out of stock, it will either be hidden, blurred or blurred & crossed depending on the selected "Disabled Attribute Behavior" option within the "Look & Feel" section.

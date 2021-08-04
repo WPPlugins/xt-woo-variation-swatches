@@ -62,12 +62,14 @@ class XT_Woo_Variation_Swatches_Public
         add_filter( 'woocommerce_ajax_variation_threshold', array( $this, 'woocommerce_ajax_variation_threshold' ), 999 );
         // This is a backup plan. Templates are already being overridden via function_exists.
         // However, in case another plugin is already overriding the function, we need to override the template it self.
-        add_filter(
-            'wc_get_template',
-            array( $this, 'woocommerce_override_variable_template' ),
-            10,
-            5
-        );
+        if ( !is_admin() ) {
+            add_filter(
+                'wc_get_template',
+                array( $this, 'woocommerce_override_variable_template' ),
+                10,
+                5
+            );
+        }
         add_filter(
             'woocommerce_gallery_image_size',
             array( $this, 'woocommerce_gallery_image_size' ),
