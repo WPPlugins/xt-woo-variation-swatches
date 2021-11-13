@@ -223,7 +223,7 @@ class XT_Woo_Variation_Swatches_Admin_Product
                                     <td class="attribute_swatch_label">
                                         <strong>
                                             <span class="xt_woovs_edit_field row-title"><?php 
-                echo  sanitize_text_field( $current_label ) ;
+                echo  esc_html( $current_label ) ;
                 ?></span>
                                             <span class="xt_woovs_badge"><?php 
                 echo  ( $current_is_taxonomy ? esc_html__( 'Global Attribute', 'xt-woo-variation-swatches' ) : esc_html__( 'Quick Attribute', 'xt-woo-variation-swatches' ) ) ;
@@ -363,7 +363,7 @@ class XT_Woo_Variation_Swatches_Admin_Product
                     echo  esc_attr( $active_color ) ;
                     ?>">
                                                         <div class="xt_woovs_preview xt_woovs_color_preview" <?php 
-                    echo  $color_preview ;
+                    echo  esc_attr( $color_preview ) ;
                     ?>></div>
                                                     </div>
 
@@ -371,7 +371,7 @@ class XT_Woo_Variation_Swatches_Admin_Product
                     echo  esc_attr( $active_image ) ;
                     ?>">
                                                         <div class="xt_woovs_preview xt_woovs_image_preview" <?php 
-                    echo  $image_preview ;
+                    echo  esc_attr( $image_preview ) ;
                     ?>></div>
                                                     </div>
                                                 </td>
@@ -661,7 +661,7 @@ class XT_Woo_Variation_Swatches_Admin_Product
             ?> value="<?php 
             echo  esc_attr( $option_key ) ;
             ?>"><?php 
-            echo  sanitize_text_field( $option ) ;
+            echo  esc_html( $option ) ;
             ?></option>
             <?php 
         }

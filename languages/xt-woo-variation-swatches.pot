@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"Project-Id-Version: XT WooCommerce Variation Swatches\n"
-"POT-Creation-Date: 2021-07-07 23:05-0400\n"
+"Project-Id-Version: XT Variation Swatches for WooCommerce\n"
+"POT-Creation-Date: 2021-11-10 18:25-0500\n"
 "PO-Revision-Date: 2020-01-29 17:05-0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -49,24 +49,25 @@ msgstr ""
 msgid "Swatch Tooltip"
 msgstr ""
 
-#: admin/class-admin-product.php:63 admin/class-admin.php:573
-#: admin/customizer/fields/swatch-color.php:176
+#: admin/class-admin-product.php:63 admin/class-admin.php:588
+#: admin/customizer/fields/swatch-color.php:43
+#: admin/customizer/fields/swatch-color.php:220
 #: admin/customizer/fields/swatch-image.php:43
 #: admin/customizer/fields/swatch-image.php:199
 #: admin/customizer/fields/swatch-label.php:419
 msgid "Disabled"
 msgstr ""
 
-#: admin/class-admin-product.php:64 admin/class-admin.php:574
-#: admin/customizer/fields/swatch-color.php:177
+#: admin/class-admin-product.php:64 admin/class-admin.php:589
+#: admin/customizer/fields/swatch-color.php:221
 #: admin/customizer/fields/swatch-image.php:200
 #: admin/customizer/fields/swatch-label.php:420
 msgid "Text"
 msgstr ""
 
 #: admin/class-admin-product.php:65 admin/class-admin-product.php:346
-#: admin/class-admin-product.php:384 admin/class-admin.php:575
-#: admin/customizer/fields/swatch-color.php:178
+#: admin/class-admin-product.php:384 admin/class-admin.php:590
+#: admin/customizer/fields/swatch-color.php:222
 #: admin/customizer/fields/swatch-image.php:201
 #: admin/customizer/fields/swatch-label.php:421 class-core.php:53
 msgid "Image"
@@ -89,8 +90,8 @@ msgid "product level swatch customizations that overrides global settings."
 msgstr ""
 
 #: admin/class-admin-product.php:247
-#: admin/customizer/fields/swatch-general.php:68
-#: admin/customizer/fields/swatch-general.php:361
+#: admin/customizer/fields/swatch-display.php:54
+#: admin/customizer/fields/swatch-general.php:106
 msgid "Global Attribute"
 msgstr ""
 
@@ -137,12 +138,12 @@ msgid "Add image(s)"
 msgstr ""
 
 #: admin/class-admin-product.php:392 admin/class-admin-product.php:528
-#: admin/class-admin.php:552 admin/class-admin.php:593
+#: admin/class-admin.php:567 admin/class-admin.php:608
 msgid "Upload/Add image"
 msgstr ""
 
 #: admin/class-admin-product.php:393 admin/class-admin-product.php:529
-#: admin/class-admin.php:553 admin/class-admin.php:594
+#: admin/class-admin.php:568 admin/class-admin.php:609
 msgid "Remove image"
 msgstr ""
 
@@ -176,71 +177,75 @@ msgstr ""
 msgid "General Look & Feel"
 msgstr ""
 
-#: admin/class-admin.php:158
+#: admin/class-admin.php:160
+msgid "Display Settings"
+msgstr ""
+
+#: admin/class-admin.php:168
 msgid "Label Swatch Settings"
 msgstr ""
 
-#: admin/class-admin.php:165
+#: admin/class-admin.php:175
 msgid "Color Swatch Settings"
 msgstr ""
 
-#: admin/class-admin.php:172
+#: admin/class-admin.php:182
 msgid "Image Swatch Settings"
 msgstr ""
 
-#: admin/class-admin.php:179
+#: admin/class-admin.php:189
 msgid "Swatch Tooltip Settings"
 msgstr ""
 
-#: admin/class-admin.php:318
+#: admin/class-admin.php:333
 msgid "Choose an image"
 msgstr ""
 
-#: admin/class-admin.php:319
+#: admin/class-admin.php:334
 msgid "Use image"
 msgstr ""
 
-#: admin/class-admin.php:504
+#: admin/class-admin.php:519
 msgid "Swatch"
 msgstr ""
 
-#: admin/class-admin.php:510
+#: admin/class-admin.php:525
 msgid "Tooltip"
 msgstr ""
 
-#: admin/class-admin.php:516
+#: admin/class-admin.php:531
 msgid "Tooltip Image"
 msgstr ""
 
-#: admin/class-admin.php:522
+#: admin/class-admin.php:537
 msgid "Tooltip Text"
 msgstr ""
 
-#: admin/class-admin.php:537
+#: admin/class-admin.php:552
 msgid "Premium Feature!"
 msgstr ""
 
-#: admin/class-admin.php:538
+#: admin/class-admin.php:553
 msgid "Upgrade to Unlock!"
 msgstr ""
 
-#: admin/class-admin.php:552
+#: admin/class-admin.php:567
 msgid "Add image to Attribute "
 msgstr ""
 
-#: admin/class-admin.php:593
+#: admin/class-admin.php:608
 msgid "Add tooltip image"
 msgstr ""
 
-#: admin/class-admin.php:665
+#: admin/class-admin.php:680
 msgid "Select terms"
 msgstr ""
 
-#: admin/class-admin.php:676
+#: admin/class-admin.php:691
 msgid "Select all"
 msgstr ""
 
-#: admin/class-admin.php:677
+#: admin/class-admin.php:692
 msgid "Select none"
 msgstr ""
 
@@ -248,203 +253,222 @@ msgstr ""
 msgid "Color Swatch Style"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:34
+#: admin/customizer/fields/swatch-color.php:36
+msgid "Color Swatch Caption"
+msgstr ""
+
+#: admin/customizer/fields/swatch-color.php:37
+#: admin/customizer/fields/swatch-image.php:37
+msgid ""
+"If active, make sure the swatch size is big enough to show the caption. The "
+"caption font size will scale dynamically based on the swatch size. If your "
+"captions are too long, it's better to enable the tooltip instead."
+msgstr ""
+
+#: admin/customizer/fields/swatch-color.php:44
+#: admin/customizer/fields/swatch-image.php:44
+msgid "Enabled"
+msgstr ""
+
+#: admin/customizer/fields/swatch-color.php:53
 msgid "Color Swatch Width"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:75
+#: admin/customizer/fields/swatch-color.php:119
 msgid "Color Swatch Height"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:100
+#: admin/customizer/fields/swatch-color.php:144
 msgid "Color Swatch Inner Padding"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:121
+#: admin/customizer/fields/swatch-color.php:165
 msgid "Color Swatch Border Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:137
+#: admin/customizer/fields/swatch-color.php:181
 msgid "Color Swatch Hover Border Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:153
+#: admin/customizer/fields/swatch-color.php:197
 msgid "Color Swatch Selected Border Color"
 msgstr ""
 
-#: admin/customizer/fields/swatch-color.php:169
+#: admin/customizer/fields/swatch-color.php:213
 msgid "Color Swatch Tooltip"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:11
-msgid "Enable Swatches."
+#: admin/customizer/fields/swatch-display.php:11
+msgid "Enable Catalog Mode"
 msgstr ""
 
+#: admin/customizer/fields/swatch-display.php:14
+#: admin/customizer/fields/swatch-display.php:26
 #: admin/customizer/fields/swatch-general.php:14
-#: admin/customizer/fields/swatch-general.php:28
-#: admin/customizer/fields/swatch-general.php:40
-#: admin/customizer/fields/swatch-general.php:281
-#: admin/customizer/fields/swatch-general.php:293
-#: admin/customizer/fields/swatch-general.php:340
-#: admin/customizer/fields/swatch-general.php:381
-#: admin/customizer/fields/swatch-general.php:394
-#: admin/customizer/fields/swatch-general.php:407
-#: admin/customizer/fields/swatch-general.php:419
-#: admin/customizer/fields/swatch-general.php:445
-#: admin/customizer/fields/swatch-global.php:24
+#: admin/customizer/fields/swatch-general.php:26
+#: admin/customizer/fields/swatch-general.php:38
+#: admin/customizer/fields/swatch-general.php:85
+#: admin/customizer/fields/swatch-general.php:126
+#: admin/customizer/fields/swatch-general.php:139
+#: admin/customizer/fields/swatch-general.php:152
+#: admin/customizer/fields/swatch-general.php:164
+#: admin/customizer/fields/swatch-general.php:190
+#: admin/customizer/fields/swatch-global.php:17
+#: admin/customizer/fields/swatch-global.php:52
 #: admin/customizer/fields/swatch-label.php:41
 #: admin/customizer/fields/swatch-label.php:65
 #: admin/customizer/fields/swatch-styling.php:80
 msgid "No"
 msgstr ""
 
+#: admin/customizer/fields/swatch-display.php:15
+#: admin/customizer/fields/swatch-display.php:27
 #: admin/customizer/fields/swatch-general.php:15
-#: admin/customizer/fields/swatch-general.php:29
-#: admin/customizer/fields/swatch-general.php:41
-#: admin/customizer/fields/swatch-general.php:282
-#: admin/customizer/fields/swatch-general.php:294
-#: admin/customizer/fields/swatch-general.php:341
-#: admin/customizer/fields/swatch-general.php:382
-#: admin/customizer/fields/swatch-general.php:395
-#: admin/customizer/fields/swatch-general.php:408
-#: admin/customizer/fields/swatch-general.php:420
-#: admin/customizer/fields/swatch-general.php:446
-#: admin/customizer/fields/swatch-global.php:25
+#: admin/customizer/fields/swatch-general.php:27
+#: admin/customizer/fields/swatch-general.php:39
+#: admin/customizer/fields/swatch-general.php:86
+#: admin/customizer/fields/swatch-general.php:127
+#: admin/customizer/fields/swatch-general.php:140
+#: admin/customizer/fields/swatch-general.php:153
+#: admin/customizer/fields/swatch-general.php:165
+#: admin/customizer/fields/swatch-general.php:191
+#: admin/customizer/fields/swatch-global.php:18
+#: admin/customizer/fields/swatch-global.php:53
 #: admin/customizer/fields/swatch-label.php:42
 #: admin/customizer/fields/swatch-label.php:66
 #: admin/customizer/fields/swatch-styling.php:81
 msgid "Yes"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:25
-msgid "Enable Catalog Mode"
-msgstr ""
-
-#: admin/customizer/fields/swatch-general.php:37
+#: admin/customizer/fields/swatch-display.php:23
 msgid "Switch Image On Hover"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:56
-#: admin/customizer/fields/swatch-general.php:349
+#: admin/customizer/fields/swatch-display.php:42
+#: admin/customizer/fields/swatch-general.php:94
 msgid "Select Global Attributes"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:57
+#: admin/customizer/fields/swatch-display.php:43
 msgid ""
 "Select global attributes that will be used as catalog mode. If more than one "
 "attribute is available for a product, only the first one will be shown."
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:61
-#: admin/customizer/fields/swatch-general.php:354
+#: admin/customizer/fields/swatch-display.php:47
+#: admin/customizer/fields/swatch-general.php:99
 msgid "Global attribute"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:84
-#: admin/customizer/fields/swatch-general.php:302
+#: admin/customizer/fields/swatch-display.php:70
+#: admin/customizer/fields/swatch-general.php:47
 msgid "Select Custom Attributes"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:85
+#: admin/customizer/fields/swatch-display.php:71
 msgid ""
 "Enter custom attribute names that will be used as catalog mode. If more than "
 "one attribute is available for a product, only the first one will be shown."
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:89
-#: admin/customizer/fields/swatch-general.php:307
+#: admin/customizer/fields/swatch-display.php:75
+#: admin/customizer/fields/swatch-general.php:52
 msgid "Custom attribute"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:95
-#: admin/customizer/fields/swatch-general.php:320
+#: admin/customizer/fields/swatch-display.php:81
+#: admin/customizer/fields/swatch-general.php:65
 msgid "Custom Attribute"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:111
+#: admin/customizer/fields/swatch-display.php:97
 msgid "Swatches Display Type"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:114
-#: admin/customizer/fields/swatch-general.php:458
+#: admin/customizer/fields/swatch-display.php:100
+#: admin/customizer/fields/swatch-general.php:203
 msgid "Inline"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:115
+#: admin/customizer/fields/swatch-display.php:101
 msgid "Modal"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:116
+#: admin/customizer/fields/swatch-display.php:102
 msgid "Drawer"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:135
+#: admin/customizer/fields/swatch-display.php:121
 msgid "Swatches Visibility Type"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:138
+#: admin/customizer/fields/swatch-display.php:124
 msgid "On Hover"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:139
+#: admin/customizer/fields/swatch-display.php:125
 msgid "On Click"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:140
+#: admin/customizer/fields/swatch-display.php:126
 msgid "Always Visible"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:165
+#: admin/customizer/fields/swatch-display.php:151
 msgid "Swatches Modal / Drawer Width"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:202
+#: admin/customizer/fields/swatch-display.php:188
 msgid "Swatches Modal / Drawer Min Height"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:239
+#: admin/customizer/fields/swatch-display.php:225
 msgid "Swatches Drawer Position"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:242
+#: admin/customizer/fields/swatch-display.php:228
 msgid "Bottom"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:243
+#: admin/customizer/fields/swatch-display.php:229
 msgid "Top"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:244
+#: admin/customizer/fields/swatch-display.php:230
 #: admin/customizer/fields/swatch-styling.php:17
 msgid "Left"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:245
+#: admin/customizer/fields/swatch-display.php:231
 #: admin/customizer/fields/swatch-styling.php:19
 msgid "Right"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:278
+#: admin/customizer/fields/swatch-general.php:11
+msgid "Enable Swatches."
+msgstr ""
+
+#: admin/customizer/fields/swatch-general.php:23
 msgid "Automatically convert Dropdowns to Label Swatch by default."
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:290
+#: admin/customizer/fields/swatch-general.php:35
 msgid ""
 "Automatically convert Dropdowns to Image Swatch if variation has an image."
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:303
+#: admin/customizer/fields/swatch-general.php:48
 msgid ""
 "Enter attribute names that will be converted to image swatches. If more than "
 "one attribute is available, only the first one will be converted. Note: this "
 "will only work if each variation has an image assigned."
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:336
+#: admin/customizer/fields/swatch-general.php:81
 msgid "Use images from attribute options as a variation image preview."
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:337
+#: admin/customizer/fields/swatch-general.php:82
 msgid ""
 "This could be useful if you have lot's of variations without images assigned "
 "to them. Instead of having to add an image for each variation, you can use "
@@ -452,77 +476,82 @@ msgid ""
 "attributes of type image."
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:350
+#: admin/customizer/fields/swatch-general.php:95
 msgid ""
 "Select global attributes (image type) where their option images will be used "
 "as main image preview. If more than one attribute is available for a "
 "product, only the first one will be used."
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:377
+#: admin/customizer/fields/swatch-general.php:122
 msgid "Deselect on Click"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:378
+#: admin/customizer/fields/swatch-general.php:123
 msgid "If a swatch is selected, clicking on it again will deselect it."
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:390
+#: admin/customizer/fields/swatch-general.php:135
 msgid "Auto Select First Option after selecting at least 1 option"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:391
+#: admin/customizer/fields/swatch-general.php:136
 msgid ""
 "This will auto select first option of each attribute only after selecting at "
 "least 1 option. This will force the image to switch without having to select "
 "all options."
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:403
+#: admin/customizer/fields/swatch-general.php:148
 msgid "Auto Select First Option on page load"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:404
+#: admin/customizer/fields/swatch-general.php:149
 msgid "This will auto select first option of each attribute by default"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:416
+#: admin/customizer/fields/swatch-general.php:161
 msgid "Hide Variation Reset Link"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:442
+#: admin/customizer/fields/swatch-general.php:187
 msgid "Show Quantity Field"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:454
+#: admin/customizer/fields/swatch-general.php:199
 msgid "Quantity Field Display"
 msgstr ""
 
-#: admin/customizer/fields/swatch-general.php:457
+#: admin/customizer/fields/swatch-general.php:202
 msgid "Block"
 msgstr ""
 
 #: admin/customizer/fields/swatch-global.php:6
-msgid "Ajax Variation Threshold"
+#: admin/customizer/fields/swatch-global.php:14
+msgid "Disable Ajax Variation Threshold"
 msgstr ""
 
-#: admin/customizer/fields/swatch-global.php:7
+#: admin/customizer/fields/swatch-global.php:8
 msgid ""
 "When your variable product has more than X variations, WooCommerce starts to "
 "use ajax to load your selected variation. This changes the way the dropdown "
 "fields / swatches work – where before you could select some options and "
 "others would become unavailable/disabled, now you have to select all options "
 "before finding out the variation you selected is not available. You can "
-"increase the threshold to avoid that, however keep in mind that if a product "
-"has a lot of variations, loading them on demand via ajax is faster than "
-"loading them all at once."
+"either disable ajax threshold or increase it to avoid that, however keep in "
+"mind that if a product has a lot of variations, loading them on demand via "
+"ajax is faster than loading them all at once."
 msgstr ""
 
-#: admin/customizer/fields/swatch-global.php:20
+#: admin/customizer/fields/swatch-global.php:26
+msgid "Ajax Variation Threshold"
+msgstr ""
+
+#: admin/customizer/fields/swatch-global.php:48
 msgid "Hide out of stock variations"
 msgstr ""
 
-#: admin/customizer/fields/swatch-global.php:21
+#: admin/customizer/fields/swatch-global.php:49
 msgid ""
 "If a variation is out of stock, it will either be hidden, blurred or blurred "
 "& crossed depending on the selected \"Disabled Attribute Behavior\" option "
@@ -535,17 +564,6 @@ msgstr ""
 
 #: admin/customizer/fields/swatch-image.php:36
 msgid "Image Swatch Caption"
-msgstr ""
-
-#: admin/customizer/fields/swatch-image.php:37
-msgid ""
-"If active, make sure the swatch size is big enough to show the caption. The "
-"caption font size will scale dynamically based on the swatch size. If your "
-"captions are too long, it's better to enable the tooltip instead."
-msgstr ""
-
-#: admin/customizer/fields/swatch-image.php:44
-msgid "Enabled"
 msgstr ""
 
 #: admin/customizer/fields/swatch-image.php:53
@@ -796,11 +814,11 @@ msgstr ""
 
 #. Plugin Name of the plugin/theme
 #: xt-woo-variation-swatches.php:40
-msgid "XT WooCommerce Variation Swatches"
+msgid "Variation Swatches for WooCommerce"
 msgstr ""
 
 #: xt-woo-variation-swatches.php:41
-msgid "Woo Variation Swatches"
+msgid "Variation Swatches"
 msgstr ""
 
 #. Plugin URI of the plugin/theme

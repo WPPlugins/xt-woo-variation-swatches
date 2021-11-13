@@ -541,7 +541,7 @@ class XT_Woo_Variation_Swatches_Admin
         if ( $screen == 'edit-tag' && $column_name != 'thumb' ) {
             return false;
         }
-        $post_type = $_REQUEST['post_type'];
+        $post_type = sanitize_term_field( $_REQUEST['post_type'] );
         if ( $post_type !== 'product' ) {
             return false;
         }
@@ -602,13 +602,6 @@ class XT_Woo_Variation_Swatches_Admin
     
     public function attribute_swatch_type_field( $id, $meta_key, $value = '' )
     {
-        $upgrade_notice = '
-        <div>
-            <span>
-                <strong>' . esc_html__( 'Premium Feature!', 'xt-woo-variation-swatches' ) . '</strong>
-                <a href="' . esc_url( $this->core->access_manager()->get_upgrade_url() ) . '">' . esc_html__( 'Upgrade to Unlock!', 'xt-woo-variation-swatches' ) . '</a>
-            </span>
-        </div><br>';
         switch ( $id ) {
             case 'image':
                 $image = ( $value ? wp_get_attachment_image_src( $value ) : '' );
@@ -653,17 +646,36 @@ class XT_Woo_Variation_Swatches_Admin
                 <?php 
                 break;
             case 'tooltip':
-                echo  $upgrade_notice ;
+                $this->render_upgrade_notice();
                 break;
             case 'tooltip_image':
-                echo  $upgrade_notice ;
+                $this->render_upgrade_notice();
                 break;
             case 'tooltip_text':
-                echo  $upgrade_notice ;
+                $this->render_upgrade_notice();
                 break;
             default:
                 break;
         }
+    }
+    
+    public function render_upgrade_notice()
+    {
+        ?>
+        <div>
+            <span>
+                <strong><?php 
+        echo  __( 'Premium Feature!', 'xt-woo-variation-swatches' ) ;
+        ?></strong>
+                <a href="<?php 
+        echo  esc_url( $this->core->access_manager()->get_upgrade_url() ) ;
+        ?>"><?php 
+        echo  __( 'Upgrade to Unlock!', 'xt-woo-variation-swatches' ) ;
+        ?></a>
+            </span>
+        </div>
+        <br>
+        <?php 
     }
     
     /**
@@ -753,7 +765,7 @@ class XT_Woo_Variation_Swatches_Admin
     }
     
     /**
-     * Render thumbnail HTML depend on attribute type
+     * Render thumbnail HTML depends on attribute type
      *
      * @param $columns
      * @param $column
@@ -762,41 +774,47 @@ class XT_Woo_Variation_Swatches_Admin
     public function add_attribute_column_content( $columns, $column, $term_id )
     {
         $attr = $this->get_tax_attribute( $_REQUEST['taxonomy'] );
-        echo  $this->get_attribute_swatch_type_field_value( $term_id, $attr->attribute_type, $attr->attribute_type ) ;
-        echo  $this->get_attribute_swatch_type_field_value( $term_id, 'tooltip', $attr->attribute_type . '_swatch_tooltip' ) ;
-        echo  $this->get_attribute_swatch_type_field_value( $term_id, 'tooltip_image', 'swatch_tooltip_image' ) ;
-        echo  $this->get_attribute_swatch_type_field_value( $term_id, 'tooltip_text', 'swatch_tooltip_text' ) ;
+        $this->render_attribute_swatch_type_field_value( $term_id, $attr->attribute_type, $attr->attribute_type );
+        $this->render_attribute_swatch_type_field_value( $term_id, 'tooltip', $attr->attribute_type . '_swatch_tooltip' );
+        $this->render_attribute_swatch_type_field_value( $term_id, 'tooltip_image', 'swatch_tooltip_image' );
+        $this->render_attribute_swatch_type_field_value( $term_id, 'tooltip_text', 'swatch_tooltip_text' );
     }
     
-    public function get_attribute_swatch_type_field_value( $term_id, $id, $meta_key )
+    public function render_attribute_swatch_type_field_value( $term_id, $id, $meta_key )
     {
         $value = get_term_meta( $term_id, $meta_key, true );
         switch ( $id ) {
             case 'color':
-                return sprintf( '<div class="swatch-preview swatch-color" style="background-color:%1$s;"></div>', esc_attr( $value ) );
+                echo  sprintf( '<div class="swatch-preview swatch-color" style="background-color:%1$s;"></div>', esc_attr( $value ) ) ;
+                break;
             case 'image':
                 $image = ( is_numeric( $value ) ? wp_get_attachment_image_src( $value ) : $value );
                 $image = ( is_array( $image ) ? $image[0] : $image );
                 $image = ( empty($image) ? $this->core->plugin_url( 'admin/assets/images', 'placeholder.png' ) : $image );
-                return sprintf(
+                echo  sprintf(
                     '
                     <img class="swatch-preview swatch-image" src="%1$s" width="50px" height="50px">
                     <input class="swatch-image-input" type="hidden" data-url="%2$s" value="%3$s"  />',
                     esc_url( $image ),
                     esc_url( $image ),
-                    esc_attr( $value )
-                );
+                    esc_textarea( $value )
+                ) ;
+                break;
             case 'radio':
-                return sprintf( '<input type="radio" name="radio" value="%1$s" />', $value );
+                echo  sprintf( '<input type="radio" name="radio" value="%1$s" />', esc_textarea( $value ) ) ;
+                break;
             case 'tooltip':
-                return sprintf( '<input class="swatch-tooltip-input" type="hidden" value="%1$s" />', $value );
+                echo  sprintf( '<input class="swatch-tooltip-input" type="hidden" value="%1$s" />', esc_textarea( $value ) ) ;
+                break;
             case 'tooltip_image':
                 $image = ( is_numeric( $value ) ? wp_get_attachment_image_src( $value ) : $value );
                 $image = ( is_array( $image ) ? $image[0] : $image );
                 $image = ( empty($image) ? $this->core->plugin_url( 'admin/assets/images', 'placeholder.png' ) : $image );
-                return sprintf( '<input class="swatch-tooltip-image-input" type="hidden" data-url="%1$s" value="%2$s" />', esc_url( $image ), esc_attr( $value ) );
+                echo  sprintf( '<input class="swatch-tooltip-image-input" type="hidden" data-url="%1$s" value="%2$s" />', esc_url( $image ), esc_textarea( $value ) ) ;
+                break;
             case 'tooltip_text':
-                return sprintf( '<input class="swatch-tooltip-text-input" type="hidden" value="%1$s" />', $value );
+                echo  sprintf( '<input class="swatch-tooltip-text-input" type="hidden" value="%1$s" />', esc_textarea( $value ) ) ;
+                break;
         }
     }
 

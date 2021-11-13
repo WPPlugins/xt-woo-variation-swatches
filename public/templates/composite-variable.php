@@ -60,7 +60,7 @@ $wrap_classes = xt_woo_variation_swatches()->frontend()->get_wrap_classes();
                             <abbr class="required" title="<?php _e( 'Required option', 'xt-woo-variation-swatches' ); ?>">*</abbr>
                         </label>
                         <?php if(!empty($default_option)): ?>
-                            <span class="xt_woovs-attribute-value"><?php echo $default_option;?></span>
+                            <span class="xt_woovs-attribute-value"><?php echo esc_html($default_option);?></span>
                         <?php endif; ?>
                     </td>
                     <td class="value">

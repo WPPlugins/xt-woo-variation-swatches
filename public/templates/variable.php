@@ -67,15 +67,15 @@ if (!$is_single_product) {
 
 $attribute_keys = array_keys($attributes);
 $variations_json = wp_json_encode( $available_variations );
-$variations_attr = function_exists( 'wc_esc_json' ) ? wc_esc_json( $variations_json ) : _wp_specialchars( $variations_json, ENT_QUOTES, 'UTF-8', true );
 
 do_action('woocommerce_before_add_to_cart_form'); ?>
 
 <form class="variations_form cart <?php echo esc_attr($form_classes); ?>"
-      action="<?php echo esc_url(apply_filters('woocommerce_add_to_cart_form_action', $product->get_permalink())); ?>"
-      method="post" enctype='multipart/form-data'
-      data-product_id="<?php echo absint($product->get_id()); ?>"
-      data-product_variations="<?php echo $variations_attr; // WPCS: XSS ok. ?>">
+    action="<?php echo esc_url(apply_filters('woocommerce_add_to_cart_form_action', $product->get_permalink())); ?>"
+    method="post" enctype='multipart/form-data'
+    data-product_id="<?php echo absint($product->get_id()); ?>"
+    data-product_variations="<?php echo function_exists( 'wc_esc_json' ) ? wc_esc_json( $variations_json ) : _wp_specialchars( $variations_json, ENT_QUOTES, 'UTF-8', true );?>"
+>
 
     <?php do_action('woocommerce_before_variations_form'); ?>
 
@@ -100,7 +100,7 @@ do_action('woocommerce_before_add_to_cart_form'); ?>
                                     <?php echo wc_attribute_label($attribute_name); // WPCS: XSS ok. ?><span>:</span>
                                 </label>
                                 <?php if(!empty($default_option)): ?>
-                                    <span class="xt_woovs-attribute-value"><?php echo $default_option;?></span>
+                                    <span class="xt_woovs-attribute-value"><?php echo esc_html($default_option);?></span>
                                 <?php endif; ?>
                             </td>
                             <td class="value">
@@ -203,7 +203,7 @@ do_action('woocommerce_before_add_to_cart_form'); ?>
 
                                 do_action('woocommerce_before_add_to_cart_quantity');
 
-                                echo $quantity_field;
+                                echo ($quantity_field);
 
                                 do_action('woocommerce_after_add_to_cart_quantity');
 

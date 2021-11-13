@@ -1,13 +1,13 @@
-=== XT WooCommerce Variation Swatches ===
+=== XT Variation Swatches for WooCommerce ===
 
-Plugin Name: XT WooCommerce Variation Swatches
+Plugin Name: XT Variation Swatches or WooCommerce
 Contributors: XplodedThemes
 Author: XplodedThemes
 Author URI: https://www.xplodedthemes.com
 Tags: woocommerce, variation swatches, color swatches, image swatches, label swatches, product attributes, smart variation swatches, variation swatches for woocommerce
 Requires at least: 4.6
 Tested up to: 5.8
-Stable tag: 1.7.5
+Stable tag: 1.7.6
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -16,11 +16,11 @@ A Smart Variation Swatches for WooCommerce that transforms variation dropdowns t
 
 == Description ==
 
-XT Woo Variation Swatches is a WooCommerce extension that transforms variation dropdowns to beautiful color, image or label swatches. Image swatches will automatically be applied for variation color attributes that contains an image.
+XT Variation Swatches is a WooCommerce extension that transforms variation dropdowns to beautiful color, image or label swatches. Image swatches will automatically be applied for variation color attributes that contains an image.
 
 The plugin offers an aesthetic and professional experience to select attributes for variation products. It turns the product variation select options fields into radio images, colors, and label.
 
-XT Woo Variation Swatches for WooCommerce not only offers the color, image and label attributes in the single WooCommerce product page. It also enables them within the catalog page as well as product quick view modals including XT Woo Quick View.
+XT Variation Swatches for WooCommerce not only offers the color, image and label attributes in the single WooCommerce product page. It also enables them within the catalog page as well as product quick view modals including XT Quick View.
 
 With a friendly and easy-to-use interface, you can add a default color, image or label to each attribute in the attribute management page. It can also help you pick the right style for quick-add attribute right inside the editing product page.
 
@@ -64,22 +64,9 @@ Fully customizable right from WordPress Customizer with Live Preview.
 - Automated Updates & Security Patches
 - Priority Email & Help Center Support
 
-**Compatible With <a target="_blank" href="https://xplodedthemes.com/products/woo-floating-cart/">Woo Floating Cart</a>**
-**Compatible With <a target="_blank" href="https://xplodedthemes.com/products/woo-quick-view/">Woo Quick View</a>**
+**Compatible With <a target="_blank" href="https://xplodedthemes.com/products/woo-floating-cart/">XT Floating Cart</a>**
+**Compatible With <a target="_blank" href="https://xplodedthemes.com/products/woo-quick-view/">XT Quick View</a>**
 **Supported By <a target="_blank" href="https://wordpress.org/plugins/appmaker-woocommerce-mobile-app-manager/">AppMaker</a>**
-
-**Recommended & Supported Themes**
-
-The plugin should work with any theme. Here is a list of recommended and officially supported themes:
-
-- <a target="_blank" href="https://wpastra.com/">Astra</a>
-- <a target="_blank" href="https://www.elegantthemes.com/gallery/divi/">Divi</a>
-- <a target="_blank" href="https://wordpress.org/themes/storefront/">StoreFront</a>
-- <a target="_blank" href="https://themeforest.net/item/flatsome-multipurpose-responsive-woocommerce-theme/5484319">FlatSome</a>
-- <a target="_blank" href="https://themeforest.net/item/porto-responsive-wordpress-ecommerce-theme/9207399">Porto</a>
-- <a target="_blank" href="https://athemes.com/theme/leto/">Leto</a>
-- <a target="_blank" href="https://themehunk.com/product/top-store/">Top Store</a>
-- <a target="_blank" href="https://themehunk.com/product/open-mart/">Open Mart</a>
 
 **Translations**
 
@@ -89,13 +76,16 @@ The plugin should work with any theme. Here is a list of recommended and officia
 
 == Installation ==
 
-Installing "Woo Variation Swatches" can be done by following these steps:
+Installing "XT Variation Swatches" can be done by following these steps:
 
 1. Download the plugin from the customer area at "XplodedThemes.com"
 2. Upload the plugin ZIP file through the 'Plugins > Add New > Upload' screen in your WordPress dashboard
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.1.7.6 - 10.11.2021
+- **update**: Modify plugin name to avoid trademark violation with WooCommerce
 
 #### V.1.7.5 - 04.08.2021
 - **fix**: CSS fixes for out of stock / unavailable variations (cross blur)
@@ -160,7 +150,7 @@ Installing "Woo Variation Swatches" can be done by following these steps:
 
 #### V.1.5.8 - 17.12.2020
 - **fix**: Fix issue with disabled options within the product level swatches tab.
-- **support**: Better support for XT Woo Quick View
+- **support**: Better support for XT Quick View
 
 #### V.1.5.7 - 15.12.2020
 - **fix**: Minor fixes
@@ -199,7 +189,7 @@ Installing "Woo Variation Swatches" can be done by following these steps:
 
 #### V.1.4.9 - 26.10.2020
 - **new**: **pro** When Display Type is set to Modal or Drawer, added an image preview whenever a variation is selected. https://d.pr/v/phEufJ
-- **new**: **pro** When Display Type is set to Modal or Drawer, automatically close after adding to cart or if Woo Quick View has become active
+- **new**: **pro** When Display Type is set to Modal or Drawer, automatically close after adding to cart or if XT Quick View has become active
 - **update**: XT Framework update
 - **fix**: Minor CSS Fixes
 
@@ -212,7 +202,7 @@ Installing "Woo Variation Swatches" can be done by following these steps:
 - **enhance**: Faster swatch loading
 
 #### V.1.4.7 - 21.10.2020
-- **new**: Added new **Woo Add To Cart** section. Enable Ajax Add To Cart on single product page. Added custom loading spinners and confirmation checkmarks for the Add to cart button. These settings will now be shared between the **Woo Quick View**, **Woo Floating Cart** & **Woo Variation Swatches** plugins.
+- **new**: Added new **Woo Add To Cart** section. Enable Ajax Add To Cart on single product page. Added custom loading spinners and confirmation checkmarks for the Add to cart button. These settings will now be shared between the **XT Quick View**, **XT Floating Cart** & **XT Variation Swatches** plugins.
 - **new**: **Pro** Added new option to use images from product attributes (of type image) as a variation image preview. Useful if no images are set on the variation it self.
 
 #### V.1.4.6 - 15.10.2020
@@ -231,7 +221,7 @@ Installing "Woo Variation Swatches" can be done by following these steps:
 - **fix**: Critical Update! Fixes issue with add to cart button not working on some themes after the previous update.
 
 #### V.1.4.1 - 07.10.2020
-- **new**: Added native ajax add to cart support on both shop and single product pages for variation products. Before this update, ajax was only supported if Woo Floating Cart Pro is installed.
+- **new**: Added native ajax add to cart support on both shop and single product pages for variation products. Before this update, ajax was only supported if XT Floating Cart Pro is installed.
 - **update**: XT Framework update
 
 #### V.1.4.0 - 25.09.2020
@@ -280,7 +270,7 @@ Installing "Woo Variation Swatches" can be done by following these steps:
 - **new**: **Pro** Added option to show quantity field on archive page
 - **support**: Better third party Quick View plugins support
 - **support**: Better theme support
-- **support**: Better compatibility with XT Woo Quick View plugin
+- **support**: Better compatibility with XT Quick View plugin
 
 #### V.1.2.1.2 - 27.03.2020
 - **update**: XT Framework update / bug fixes
