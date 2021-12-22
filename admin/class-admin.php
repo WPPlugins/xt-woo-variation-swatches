@@ -541,7 +541,7 @@ class XT_Woo_Variation_Swatches_Admin
         if ( $screen == 'edit-tag' && $column_name != 'thumb' ) {
             return false;
         }
-        $post_type = sanitize_term_field( $_REQUEST['post_type'] );
+        $post_type = sanitize_text_field( $_REQUEST['post_type'] );
         if ( $post_type !== 'product' ) {
             return false;
         }
