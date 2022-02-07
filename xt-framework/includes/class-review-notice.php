@@ -49,7 +49,7 @@ if ( ! class_exists( 'XT_Framework_Review_Notice' ) ) {
          * @access   public
          * @var      int $max_days
          */
-        public $max_days = 90;
+        public $max_days = 120;
 
         /**
          * Check if a notice is currently active
@@ -71,7 +71,7 @@ if ( ! class_exists( 'XT_Framework_Review_Notice' ) ) {
 
             $this->core = $core;
 
-            $this->review_url = 'https://wordpress.org/support/view/plugin-reviews/'.$this->core->plugin()->market_product()->freemium_slug.'?rate=5&filter=5/#new-post';
+            $this->review_url = 'https://wordpress.org/support/plugin/'.$this->core->plugin()->market_product()->freemium_slug.'/reviews/?rate=5&filter=5/#new-post';
 
             // Add Ajax Events
             add_filter($this->core->plugin_prefix('ajax_add_events'), array($this, 'ajax_add_events'), 1);
@@ -149,14 +149,35 @@ if ( ! class_exists( 'XT_Framework_Review_Notice' ) ) {
                 wp_send_json_error();
             }
 
-            $min_days_trigger = $this->get_min_days_trigger();
-            $days_passed = $this->get_days_passed();
+            $rate_action = sanitize_text_field($_POST['rate_action']);
 
-            if ( -1 === $min_days_trigger ) {
-                wp_send_json_error();
+            $this->rate_plugin($rate_action);
+
+            // Apply the "Nope, maybe later" action to the rest of the active XT plugins as well.
+            foreach (XT_Framework::instances() as $instance) {
+
+                if($instance->plugin_slug() === $this->core->plugin_slug()) {
+                    continue;
+                }
+
+                $reviewNotice = $instance->plugin_review_notice();
+                if (!empty($reviewNotice)) {
+                    $reviewNotice->rate_plugin('not-enough', 1);
+                }
             }
 
-            $rate_action = sanitize_text_field($_POST['rate_action']);
+            wp_send_json_success();
+        }
+
+        public function rate_plugin($rate_action, $days_interval = null) {
+
+            $min_days_trigger = $this->get_min_days_trigger();
+            $days_passed = $this->get_days_passed();
+            $days_interval = !empty($days_interval) ? $days_interval : $this->days_interval;
+
+            if ( -1 === $min_days_trigger ) {
+                return;
+            }
 
             if ('done-rating' === $rate_action) {
 
@@ -167,14 +188,11 @@ if ( ! class_exists( 'XT_Framework_Review_Notice' ) ) {
                 if($min_days_trigger > $this->max_days) {
                     $min_days_trigger = -1;
                 }else {
-                    $min_days_trigger = $days_passed + $this->days_interval;
+                    $min_days_trigger = $days_passed + $days_interval;
                 }
-
             }
 
             $this->set_min_days_trigger($min_days_trigger);
-
-            wp_send_json_success();
         }
 
         public function add_review_notice() {
@@ -194,9 +212,9 @@ if ( ! class_exists( 'XT_Framework_Review_Notice' ) ) {
                 <br><em>~ Georges H</em>
                 <br><br>
                 <span data-action="<?php echo esc_attr($action);?>" data-nonce="<?php echo wp_create_nonce( $this->core->plugin_short_prefix('wp_rate_action_nonce') ) ?>">
-                <span><span class="dashicons dashicons-thumbs-up"></span> <a target="_blank" href="<?php echo esc_url($this->review_url);?>"><?php echo esc_html__( 'Ok, you deserve it', 'xt-framework' ) ?></a></span>
-                <span><span class="dashicons dashicons-thumbs-down"></span> <a data-rate-action="not-enough" href="#"><?php echo esc_html__( 'Nope, maybe later', 'xt-framework' ) ?></a></span>
-                <span><span class="dashicons dashicons-yes"></span> <a data-rate-action="done-rating" href="#"><?php echo esc_html__( 'I already did', 'xt-framework' ) ?></a></span>
+                    <span><span class="dashicons dashicons-thumbs-up"></span> <a target="_blank" href="<?php echo esc_url($this->review_url);?>"><?php echo esc_html__( 'Ok, you deserve it', 'xt-framework' ) ?></a></span>
+                    <span><span class="dashicons dashicons-thumbs-down"></span> <a data-rate-action="not-enough" href="#"><?php echo esc_html__( 'Nope, maybe later', 'xt-framework' ) ?></a></span>
+                    <span><span class="dashicons dashicons-yes"></span> <a data-rate-action="done-rating" href="#"><?php echo esc_html__( 'I already did', 'xt-framework' ) ?></a></span>
                     <span><span class="dashicons dashicons-sos"></span> <a target="_blank" href="https://xplodedthemes.com/support/"><?php echo esc_html__( 'Help me first', 'xt-framework' ) ?></a></span>
                 </span>
                 <?php
@@ -214,20 +232,21 @@ if ( ! class_exists( 'XT_Framework_Review_Notice' ) ) {
                         if (container.length) {
                             container.find("a[data-rate-action]").on("click", function(evt) {
                             
-                                var url = $(this).attr("href");
                                 var rateAction = $(this).attr("data-rate-action");
                          
-                                container.remove();
+                                container.slideUp(function() {
+                                    $(this).remove();
+                                });
+                                
                                 evt.preventDefault();     
                                                        
-                                $.post(
-                                    ajaxurl,
-                                    { 
-                                        action: container.find("[data-action]").attr("data-action"),
-                                        rate_action: rateAction,
-                                        _nonce: container.find("[data-nonce]").attr("data-nonce")
-                                    }
-                                );
+                                $.post(ajaxurl, { 
+                                    action: container.find("[data-action]").attr("data-action"),
+                                    rate_action: rateAction,
+                                    _nonce: container.find("[data-nonce]").attr("data-nonce")
+                                }).fail(function(error) { 
+                                   console.log(error); 
+                                });
                             });
                         }
                     });

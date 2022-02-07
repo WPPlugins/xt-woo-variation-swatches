@@ -104,19 +104,30 @@ class XT_Woo_Variation_Swatches_Public
         if ( $template_name === 'single-product/add-to-cart/variable.php' ) {
             $template = $this->core->get_template(
                 'variable',
-                apply_filters( $this->core->plugin_short_prefix( 'woocommerce_variable_add_to_cart_template_args' ), $args ),
+                $args,
                 null,
                 true
             );
         } else {
+            
             if ( $template_name === 'composited-product/variable-product.php' ) {
                 $template = $this->core->get_template(
                     'composite-variable',
-                    apply_filters( $this->core->plugin_short_prefix( 'woocommerce_composite_variable_add_to_cart_template_args' ), $args ),
+                    $args,
                     null,
                     true
                 );
+            } else {
+                if ( $template_name === 'single-product/bundled-product-variable.php' ) {
+                    $template = $this->core->get_template(
+                        'bundle-variable',
+                        $args,
+                        null,
+                        true
+                    );
+                }
             }
+        
         }
         
         return $template;
@@ -172,7 +183,7 @@ class XT_Woo_Variation_Swatches_Public
             $this->core->plugin_slug(),
             $this->core->plugin_url( 'public/assets/css', 'frontend.css' ),
             array(),
-            filemtime( $this->core->plugin_path( 'public/assets/css', 'frontend.css' ) ),
+            $this->core->plugin_version(),
             'all'
         );
     }
@@ -199,7 +210,7 @@ class XT_Woo_Variation_Swatches_Public
             $this->core->plugin_slug(),
             $this->core->plugin_url( 'public/assets/js', 'frontend' . XTFW_SCRIPT_SUFFIX . '.js' ),
             array( 'jquery', 'xt-observers-polyfill' ),
-            filemtime( $this->core->plugin_path( 'public/assets/js', 'frontend' . XTFW_SCRIPT_SUFFIX . '.js' ) ),
+            $this->core->plugin_version(),
             false
         );
         $vars = array(

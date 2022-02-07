@@ -63,7 +63,7 @@
     flex:1;
   }
 
-  .xt-framework-notice-col-right{
+  .xt-framework-notice-col-right > *{
 
     .xt-framework-notice-narrow &{
       margin-top:12px;
@@ -80,5 +80,15 @@
     height: auto!important;
     line-height: inherit!important;
     font-family: inherit!important;
+    margin-bottom: 0!important;
+    margin-left: 5px!important;
+
+    &:first-child {
+      margin-left: 0 !important;
+    }
+
+    @media screen and (max-width: 400px) {
+      margin-left: 0 !important;
+    }
   }
 }

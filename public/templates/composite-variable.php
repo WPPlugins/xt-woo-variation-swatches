@@ -1,9 +1,9 @@
 <?php
 
 /**
- * This file is used to markup the variable add to cart.
+ * This file is used to markup the composite product variable add to cart.
  *
- * This template can be overridden by copying it to yourtheme/xt-woo-variation-swatches/variable.php.
+ * This template can be overridden by copying it to yourtheme/xt-woo-variation-swatches/composite-variable.php.
  *
  * Available global vars:
  *
@@ -22,7 +22,7 @@
  * @see         https://docs.xplodedthemes.com/article/127-template-structure
  * @author 		XplodedThemes
  * @package     XT_Woo_Variation_Swatches/Templates
- * @version     1.6.2
+ * @version     1.8.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $form_classes = xt_woo_variation_swatches()->frontend()->get_form_classes();
 $wrap_classes = xt_woo_variation_swatches()->frontend()->get_wrap_classes();
 ?>
-<div class="details component_data <?php echo esc_attr($form_classes); ?>" data-price="0" data-regular_price="0" data-product_type="variable" data-product_variations="<?php echo htmlspecialchars( json_encode( $product_variations ) ); ?>" data-custom="<?php echo esc_attr( json_encode( $custom_data ) ); ?>"><?php
+<div class="variations_form details component_data <?php echo esc_attr($form_classes); ?>" data-price="0" data-regular_price="0" data-product_type="variable" data-product_variations="<?php echo htmlspecialchars( json_encode( $product_variations ) ); ?>" data-custom="<?php echo esc_attr( json_encode( $custom_data ) ); ?>"><?php
 
     /**
      * 'woocommerce_composited_product_details' hook.
@@ -45,7 +45,7 @@ $wrap_classes = xt_woo_variation_swatches()->frontend()->get_wrap_classes();
 
     ?>
     <div class="<?php echo esc_attr($wrap_classes); ?>">
-        <table class="variations" cellspacing="0">
+        <table class="variations">
             <tbody><?php
 
             foreach ( $attributes as $attribute_name => $options ) {

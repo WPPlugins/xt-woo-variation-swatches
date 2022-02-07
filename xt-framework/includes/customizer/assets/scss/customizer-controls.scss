@@ -43,6 +43,10 @@
 		margin-bottom: 12px;
 		margin-top: 0px;
 
+		.screen-reader-text {
+			opacity: 0;
+		}
+
 		.customize-control-title {
 			display: block;
 			font-size: 14px;
@@ -143,7 +147,6 @@
 				}
 			}
 		}
-
 
 		.wp-color-result.button {
 			width: 100%;
@@ -290,6 +293,8 @@
 
 	.customize-control-description {
 		font-weight: 600;
+		font-size: 12px;
+		letter-spacing: -0.1px;
 	}
 
 	img {

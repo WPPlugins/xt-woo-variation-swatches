@@ -1,15 +1,36 @@
 /* global xirkiPostMessageFields, WebFont */
 var xirkiPostMessage = {
 
+    windows: {
+        _windows: [window],
+        register: function(win) {
+            this._windows.push(win);
+            xirkiPostMessage.styleTag.syncStyleTags();
+        },
+        deregister: function(winName) {
+            var index = this._windows.findIndex((win) => win.name === winName);
+            this._windows.splice(index, 1);
+        },
+        get: function() {
+            return this._windows;
+        },
+        getMain: function () {
+            return window;
+        }
+    },
+
     stylesheet: {
 
-        _stylesheet: null,
+        _stylesheets: [],
 
         load: function() {
 
-            this._stylesheet = [].slice.call(document.styleSheets).find(function(item) {
+            xirkiPostMessage.windows.get().forEach((win) => {
 
-                return item.ownerNode.id === 'xirki-inline-styles'
+                this._stylesheets.push([].slice.call(win.document.styleSheets).find(function (item) {
+
+                    return item.ownerNode.id === 'xirki-inline-styles'
+                }));
             });
         },
 
@@ -21,34 +42,41 @@ var xirkiPostMessage = {
 
             var rules = [];
 
-            [].slice.call(this._stylesheet.cssRules).forEach(function(rule) {
+            this._stylesheets.forEach((stylesheet) => {
 
-                if(rule.media && mediaQuery && rule.media.mediaText === mediaQuery && rule.cssRules.length) {
+                [].slice.call(stylesheet.cssRules).forEach(function(rule) {
 
-                    return [].slice.call(rule.cssRules).forEach(function(media_rule) {
+                    if(rule.media && mediaQuery && rule.media.mediaText === mediaQuery && rule.cssRules.length) {
 
-                        if(media_rule.selectorText && media_rule.selectorText === selector) {
-                            rules.push(media_rule);
-                        }
-                    });
+                        return [].slice.call(rule.cssRules).forEach(function(media_rule) {
 
-                }else if(rule.selectorText && rule.selectorText === selector) {
-                    rules.push(rule);
-                }
+                            if(media_rule.selectorText && media_rule.selectorText === selector) {
+                                rules.push(media_rule);
+                            }
+                        });
+
+                    }else if(rule.selectorText && rule.selectorText === selector) {
+                        rules.push(rule);
+                    }
+                });
             });
 
             return rules;
         },
 
-        removeColorRule: function(selector, mediaQuery) {
+        removeColorRule: function(output, mediaQuery) {
 
-            var rules = this.getRules(selector, mediaQuery);
+            var rules = this.getRules(output.element, mediaQuery);
 
             if(rules && rules.length) {
                 rules.forEach(function(rule) {
-                    rule.style.color = '';
-                    rule.style.backgroundColor = '';
-                    rule.style.borderColor = '';
+                    if(output.hasOwnProperty('property')) {
+                        rule.style.setProperty(output.property, '');
+                    }else {
+                        rule.style.setProperty('color', '');
+                        rule.style.setProperty('background-color', '');
+                        rule.style.setProperty('border-color', '');
+                    }
                 });
             }
         }
@@ -73,15 +101,25 @@ var xirkiPostMessage = {
          *
          * @since 3.0.26
          * @param {string} id - The field-ID.
-         * @returns {void}
+         * @returns {string} - The target
          */
         add: function( id ) {
 
-            // Force remove and re-append to make sure latest styles are always applied
-            if ( jQuery( '#xirki-postmessage-' + id ).length ) {
-                jQuery( '#xirki-postmessage-' + id ).remove();
-            }
-            jQuery( 'head' ).append( '<style id="xirki-postmessage-' + id + '"></style>' );
+            var handle = 'xirki-postmessage-' + id;
+            var target = '#' + handle;
+            var style = '<style id="'+ handle + '"></style>';
+
+            xirkiPostMessage.windows.get().forEach((win) => {
+
+                // Force remove and re-append to make sure latest styles are always applied
+                if ( win.jQuery(target).length ) {
+                    win.jQuery(target).remove();
+                }
+
+                win.jQuery('head').append(style);
+            });
+
+            return target;
         },
 
         /**
@@ -94,8 +132,26 @@ var xirkiPostMessage = {
          * @returns {void}
          */
         addData: function( id, styles ) {
-            xirkiPostMessage.styleTag.add( id );
-            jQuery( '#xirki-postmessage-' + id ).text( styles );
+
+            var target = xirkiPostMessage.styleTag.add( id );
+
+            xirkiPostMessage.windows.get().forEach((win) => {
+                win.jQuery(target).text(styles);
+            });
+        },
+
+        syncStyleTags: function() {
+
+            var mainWindow = xirkiPostMessage.windows.getMain();
+
+            mainWindow.jQuery('style[id*="xirki-postmessage-"]').each(function() {
+
+                var id = mainWindow.jQuery(this).attr('id').replace('xirki-postmessage-', '');
+                var styles = mainWindow.jQuery(this).text();
+
+                xirkiPostMessage.styleTag.addData( id, styles );
+            });
+
         }
     },
 
@@ -247,7 +303,7 @@ var xirkiPostMessage = {
 
                 mediaQuery = (output.media_query && 'string' === typeof output.media_query && ! _.isEmpty( output.media_query )) ? output.media_query : false;
 
-                xirkiPostMessage.stylesheet.removeColorRule(output.element, mediaQuery);
+                xirkiPostMessage.stylesheet.removeColorRule(output, mediaQuery);
             }
 
             switch ( controlType ) {
@@ -400,11 +456,13 @@ var xirkiPostMessage = {
             }
             value = xirkiPostMessage.util.processValue( output, value );
 
-            if ( output.attr ) {
-                jQuery( output.element ).attr( output.attr, value );
-            } else {
-                jQuery( output.element ).html( value );
-            }
+            xirkiPostMessage.windows.get().forEach((win) => {
+                if (output.attr) {
+                    win.jQuery(output.element).attr(output.attr, value);
+                } else {
+                    win.jQuery(output.element).html(value);
+                }
+            });
         }
     },
 
@@ -426,11 +484,14 @@ var xirkiPostMessage = {
             if ( 'undefined' === typeof output.class || 'undefined' === typeof output.value ) {
                 return;
             }
-            if ( value === output.value && ! jQuery( output.element ).hasClass( output.class ) ) {
-                jQuery( output.element ).addClass( output.class );
-            } else {
-                jQuery( output.element ).removeClass( output.class );
-            }
+
+            xirkiPostMessage.windows.get().forEach((win) => {
+                if (value === output.value && !jQuery(output.element).hasClass(output.class)) {
+                    win.jQuery(output.element).addClass(output.class);
+                } else {
+                    win.jQuery(output.element).removeClass(output.class);
+                }
+            });
         }
     },
 
@@ -456,7 +517,9 @@ var xirkiPostMessage = {
             oldVal = xirkiPostMessage.util.processValue( output, oldVal );
             value = xirkiPostMessage.util.processValue( output, value );
 
-            jQuery( output.element ).removeClass( oldVal ).addClass( value );
+            xirkiPostMessage.windows.get().forEach((win) => {
+                win.jQuery(output.element).removeClass(oldVal).addClass(value);
+            });
         }
     },
 
@@ -500,7 +563,9 @@ var xirkiPostMessage = {
             oldVal = xirkiPostMessage.util.processValue( output, oldVal );
             value = xirkiPostMessage.util.processValue( output, value );
 
-            jQuery( output.element ).removeClass( oldVal ).addClass( value );
+            xirkiPostMessage.windows.get().forEach((win) => {
+                win.jQuery(output.element).removeClass(oldVal).addClass(value);
+            });
         }
     }
 };
