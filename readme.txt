@@ -84,6 +84,9 @@ Installing "XT Variation Swatches" can be done by following these steps:
 
 == Changelog ==
 
+#### V.1.8.2 - 16.03.2022
+- **fix**: Minor CSS fixes for disabled attribute swatches
+
 #### V.1.8.1 - 03.03.2022
 - **new**: Added option to allow disabled attribute swatches to be clicked. This is need to support 3rd party plugins such as the **Back In Stock Notifier** plugin: **https://wordpress.org/plugins/back-in-stock-notifier-for-woocommerce/**
 - **fix**: Minor CSS fixes

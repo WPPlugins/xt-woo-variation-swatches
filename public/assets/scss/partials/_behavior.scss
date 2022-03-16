@@ -2,6 +2,8 @@
 	&.xt_woovs-behavior-blur-cross {
 		.xt_woovs-swatches {
 			.swatch:not(.radio-swatch).xt_woovs-disabled {
+				cursor: not-allowed;
+				pointer-events: var(--xt-woovs-disabled-pointer-events);
 
 				&.swatch-image .swatch-inner,
 				&.swatch-color .swatch-inner,
@@ -11,8 +13,6 @@
 					position: relative;
 
 					.xtfw-no-touchevents &:hover {
-						cursor: not-allowed;
-						pointer-events: var(--xt-woovs-disabled-pointer-events);
 						position: relative;
 						overflow: hidden;
 
@@ -129,6 +129,8 @@
 			}
 			.radio-swatch.xt_woovs-disabled {
 				overflow: hidden;
+				pointer-events: var(--xt-woovs-disabled-pointer-events);
+
 				.xtfw-no-touchevents &:hover {
 					overflow: hidden;
 					input, label {
