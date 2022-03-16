@@ -7,12 +7,12 @@
 				&.swatch-color .swatch-inner,
 				&.swatch-label {
 					cursor: not-allowed;
-					pointer-events: none;
+					pointer-events: var(--xt-woovs-disabled-pointer-events);
 					position: relative;
 
 					.xtfw-no-touchevents &:hover {
 						cursor: not-allowed;
-						pointer-events: none;
+						pointer-events: var(--xt-woovs-disabled-pointer-events);
 						position: relative;
 						overflow: hidden;
 
@@ -112,11 +112,11 @@
 	&.xt_woovs-behavior-blur {
 		.xt_woovs-swatches {
 			.swatch:not(.radio-swatch).xt_woovs-disabled{
-				pointer-events: none;
+				pointer-events: var(--xt-woovs-disabled-pointer-events);
 				position: relative;
 				overflow: hidden;
 				.xtfw-no-touchevents &:hover {
-					pointer-events: none;
+					pointer-events: var(--xt-woovs-disabled-pointer-events);
 					position: relative;
 					overflow: hidden;
 					img, span {
@@ -132,12 +132,12 @@
 				.xtfw-no-touchevents &:hover {
 					overflow: hidden;
 					input, label {
-						pointer-events: none;
+						pointer-events: var(--xt-woovs-disabled-pointer-events);
 						opacity: 0.4;
 					}
 				}
 				input, label {
-					pointer-events: none;
+					pointer-events: var(--xt-woovs-disabled-pointer-events);
 					opacity: 0.4;
 				}
 			}

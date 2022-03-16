@@ -51,7 +51,7 @@ class XT_Woo_Variation_Swatches_Public
             'xt_woovs_swatch_html',
             array( $this, 'swatch_html' ),
             5,
-            4
+            6
         );
         add_filter(
             'xt_woovs_swatch_meta_html',
@@ -263,6 +263,7 @@ class XT_Woo_Variation_Swatches_Public
         $wrap_classes[] = 'xt_woovs-align-' . xt_woovs_type_option( 'swatches_align', 'left' );
         $wrap_classes[] = 'xt_woovs-reset-' . xt_woovs_type_option( 'variation_reset', 'visible' );
         $wrap_classes[] = 'xt_woovs-behavior-' . xt_woovs_type_option( 'swatch_behavior', 'hide' );
+        $wrap_classes[] = 'xt_woovs-disabled-' . xt_woovs_type_option( 'swatch_disabled_clickable', 'unclickable' );
         if ( xt_woovs_type_option_bool( 'enable_deselect', true ) ) {
             $wrap_classes[] = 'xt_woovs-enable-deselect';
         }
@@ -326,13 +327,14 @@ class XT_Woo_Variation_Swatches_Public
         $attribute = $args['attribute'];
         $options = $args['options'];
         $attr = $this->core->backend()->get_tax_attribute( $attribute );
-        $attribute_label = wc_attribute_label( $attribute );
         $class = ( isset( $attr->attribute_type ) ? "variation-selector variation-select-{$attr->attribute_type}" : '' );
         $product_swatch_options = $product->get_meta( '_xt_woovs_swatch_type_options', true );
         
         if ( empty($options) && !empty($product) && !empty($attribute) ) {
             $attributes = $product->get_variation_attributes();
             $options = $attributes[$attribute];
+        } else {
+            $attributes = null;
         }
         
         
@@ -342,7 +344,6 @@ class XT_Woo_Variation_Swatches_Public
             $catalog_mode_skipped_attribute = ( isset( $args["catalog_mode_skipped_attribute"] ) ? $args["catalog_mode_skipped_attribute"] : false );
             $slug = sanitize_title( $attribute );
             $key = md5( $slug );
-            $type = null;
             $is_featured = false;
             
             if ( $product && taxonomy_exists( $attribute ) ) {
@@ -375,7 +376,9 @@ class XT_Woo_Variation_Swatches_Public
                             '',
                             $term,
                             $meta_values,
-                            $selected
+                            $selected,
+                            $attributes,
+                            $product
                         );
                     }
                 
@@ -796,10 +799,18 @@ class XT_Woo_Variation_Swatches_Public
         $html,
         $term,
         $meta_values = array(),
-        $selected = null
+        $selected = null,
+        $attributes,
+        $product
     )
     {
-        $option = esc_html( apply_filters( 'woocommerce_variation_option_name', $term->name ) );
+        $option = esc_html( apply_filters(
+            'woocommerce_variation_option_name',
+            $term->name,
+            $term,
+            $attributes,
+            $product
+        ) );
         $slug = $term->slug;
         extract( $meta_values );
         /** @var $type */

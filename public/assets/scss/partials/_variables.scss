@@ -17,3 +17,11 @@
 	--xt-woovs-archives-label-flex: 0;
 
 }
+
+.xt_woovs-disabled-clickable{
+	--xt-woovs-disabled-pointer-events: initial;
+}
+
+.xt_woovs-disabled-unclickable{
+	--xt-woovs-disabled-pointer-events: none;
+}

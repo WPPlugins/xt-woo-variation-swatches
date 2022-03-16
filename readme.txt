@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce, variation swatches, color swatches, image swatches, label swatches, product attributes, smart variation swatches, variation swatches for woocommerce
 Requires at least: 4.6
 Tested up to: 5.9
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,12 @@ Installing "XT Variation Swatches" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.1.8.1 - 03.03.2022
+- **new**: Added option to allow disabled attribute swatches to be clicked. This is need to support 3rd party plugins such as the **Back In Stock Notifier** plugin: **https://wordpress.org/plugins/back-in-stock-notifier-for-woocommerce/**
+- **fix**: Minor CSS fixes
+- **fix**: Freemius Security Fix
+- **update**: XT Framework update
 
 #### V.1.8.0 - 07.02.2022
 - **fix**: Fixed support for Bundled & Composite products

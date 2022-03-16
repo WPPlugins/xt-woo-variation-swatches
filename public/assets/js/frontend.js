@@ -83,6 +83,8 @@
         self.auto_select = self.$swatches_wrap.hasClass("xt_woovs-auto-select");
         self.auto_select_on_select = self.$swatches_wrap.hasClass("xt_woovs-auto-select-on-select");
 
+        self.disabled_clickable = self.$swatches_wrap.hasClass("xt_woovs-disabled-clickable");
+
         self.tooltip_enabled = false;
 
         // Add a reverse reference to the DOM object
@@ -378,7 +380,17 @@
 
             var $el = $( el ),
                 $select = $el.parent().prev().find( 'select' ),
-                value = $el.data( 'value' );
+                value = $el.data( 'value' ),
+                $option = $select.find('option[value='+value+']');
+
+            if($option.prop('disabled') && self.disabled_clickable) {
+
+                $option.prop('disabled', false).prop('selected', true);
+                $select.trigger('change');
+                $option.prop('disabled', true).removeProp('selected');
+
+                return;
+            }
 
             if($el.hasClass('xt_woovs-selected')) {
                 if (clearOnReselect) {
