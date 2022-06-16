@@ -381,7 +381,7 @@
             var $el = $( el ),
                 $select = $el.parent().prev().find( 'select' ),
                 value = $el.data( 'value' ),
-                $option = $select.find('option[value='+value+']');
+                $option = $select.find('option[value="'+value+'"]');
 
             if($option.prop('disabled') && self.disabled_clickable) {
 

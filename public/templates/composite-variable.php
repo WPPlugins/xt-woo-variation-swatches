@@ -53,7 +53,7 @@ $wrap_classes = xt_woo_variation_swatches()->frontend()->get_wrap_classes();
                 $key = strtolower($attribute_name);
                 $default_option = !empty($selected_attributes[$key]) ? $selected_attributes[$key] : '';
                 ?>
-                <tr class="attribute_options" data-attribute_label="<?php echo esc_attr( wc_attribute_label( $attribute_name ) ); ?>">
+                <tr class="attribute_options" data-attribute="<?php echo esc_attr( sanitize_title( $attribute_name ) ); ?>" data-attribute_label="<?php echo esc_attr( wc_attribute_label( $attribute_name ) ); ?>">
                     <td class="label">
                         <label for="<?php echo esc_attr( sanitize_title( $attribute_name ) ); ?>">
                             <?php echo wc_attribute_label( $attribute_name ); ?><span>:</span>

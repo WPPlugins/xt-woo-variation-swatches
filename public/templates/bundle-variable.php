@@ -41,28 +41,31 @@ $wrap_classes = xt_woo_variation_swatches()->frontend()->get_wrap_classes();
 
                 $is_attribute_value_configurable = $bundled_item->display_product_variation_attribute_dropdown( $attribute_name );
 
-                ?><tr class="attribute_options <?php echo $is_attribute_value_configurable ? 'attribute_value_configurable' : 'attribute_value_static' ; ?>" data-attribute_label="<?php echo esc_attr( wc_attribute_label( $attribute_name ) ); ?>">
-                <td class="label">
-                    <label for="<?php echo esc_attr( sanitize_title( $attribute_name ) ) . '_' . $bundled_item->get_id(); ?>"><?php
+                ?>
+                <tr class="attribute_options <?php echo $is_attribute_value_configurable ? 'attribute_value_configurable' : 'attribute_value_static' ; ?>" data-attribute="<?php echo esc_attr( sanitize_title( $attribute_name ) ) . '_' . $bundled_item->get_id(); ?>" data-attribute_label="<?php echo esc_attr( wc_attribute_label( $attribute_name ) ); ?>">
+                    <td class="label">
+                        <label for="<?php echo esc_attr( sanitize_title( $attribute_name ) ) . '_' . $bundled_item->get_id(); ?>"><?php
 
-                        echo wc_attribute_label( $attribute_name );
+                            echo wc_attribute_label( $attribute_name );
 
-                        if ( $is_attribute_value_configurable ) {
-                            ?> <abbr class="required" title="<?php _e( 'Required option', 'woocommerce-product-bundles' ); ?>">*</abbr><?php
-                        }
+                            if ( $is_attribute_value_configurable ) {
+                                ?> <abbr class="required" title="<?php _e( 'Required option', 'woocommerce-product-bundles' ); ?>">*</abbr><?php
+                            }
 
-                        ?></label>
-                </td>
-                <td class="value"><?php
+                            ?></label>
+                    </td>
+                    <td class="value"><?php
 
-                    echo wc_pb_template_bundled_variation_attribute_options( array(
-                        'options'      => $options,
-                        'attribute'    => $attribute_name,
-                        'bundled_item' => $bundled_item
-                    ) );
+                        echo wc_pb_template_bundled_variation_attribute_options( array(
+                            'options'      => $options,
+                            'attribute'    => $attribute_name,
+                            'bundled_item' => $bundled_item
+                        ) );
 
-                    ?></td>
-                </tr><?php
+                        ?>
+                    </td>
+                </tr>
+                <?php
             }
 
             ?></tbody>

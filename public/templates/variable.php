@@ -94,7 +94,7 @@ do_action('woocommerce_before_add_to_cart_form'); ?>
                         $key = strtolower($attribute_name);
                         $default_option = !empty($selected_attributes[$key]) ? $selected_attributes[$key] : '';
                         ?>
-                        <tr>
+                        <tr data-attribute="<?php echo esc_attr( sanitize_title( $attribute_name ) ); ?>">
                             <td class="label">
                                 <label for="<?php echo esc_attr(sanitize_title($attribute_name)); ?>">
                                     <?php echo wc_attribute_label($attribute_name); // WPCS: XSS ok. ?><span>:</span>
