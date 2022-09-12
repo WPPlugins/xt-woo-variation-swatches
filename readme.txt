@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce, variation swatches, color swatches, image swatches, label swatches, product attributes, smart variation swatches, variation swatches for woocommerce
 Requires at least: 4.6
 Tested up to: 6.0
-Stable tag: 1.8.3
+Stable tag: 1.8.4
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,10 @@ Installing "XT Variation Swatches" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.1.8.4 - 12.09.2022
+- **update**: XT Framework update
+- **update**: Freemius SDK update
 
 #### V.1.8.3 - 17.03.2022
 - **fix**:  Fix JS error occurring on swatch click when it's value contains a space
