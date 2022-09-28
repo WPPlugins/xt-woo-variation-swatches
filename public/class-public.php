@@ -375,10 +375,10 @@ class XT_Woo_Variation_Swatches_Public
                             'xt_woovs_swatch_html',
                             '',
                             $term,
-                            $meta_values,
-                            $selected,
                             $attributes,
-                            $product
+                            $product,
+                            $meta_values,
+                            $selected
                         );
                     }
                 
@@ -790,6 +790,8 @@ class XT_Woo_Variation_Swatches_Public
      *
      * @param $html
      * @param $term
+     * @param $attributes
+     * @param $product
      * @param $meta_values
      * @param $selected
      *
@@ -798,10 +800,10 @@ class XT_Woo_Variation_Swatches_Public
     public function swatch_html(
         $html,
         $term,
-        $meta_values = array(),
-        $selected = null,
         $attributes,
-        $product
+        $product,
+        $meta_values = array(),
+        $selected = null
     )
     {
         $option = esc_html( apply_filters(
