@@ -5,7 +5,7 @@
 
     $(function() {
 
-        var supportStorage = ( 'sessionStorage' in window && window.sessionStorage !== null );
+        // var supportStorage = ( 'sessionStorage' in window && window.sessionStorage !== null );
         var startButtonLoaderTimeout;
         var stopButtonLoaderTimeout;
         var singleAddedParams;
@@ -278,6 +278,10 @@
                     /buynow/
                 ])
             ) {
+                return true;
+            }
+
+            if(!XT_ATC.ajaxAddToCart && !isSingleProductPage(trigger)) {
                 return true;
             }
 
@@ -561,9 +565,9 @@
             // Trigger event so themes can refresh other areas.
             $(document.body).trigger('added_to_cart', [fragments, cart_hash, trigger]);
 
-            if(supportStorage) {
-                sessionStorage.removeItem('wc_cart_created');
-            }
+            // if(supportStorage) {
+            //     sessionStorage.removeItem('wc_cart_created');
+            // }
 
             maybeScrollToNotice(trigger);
         }
@@ -584,7 +588,9 @@
         function maybeInProductList(trigger) {
 
             var maybeProductListContainer = trigger.closest('.products');
-            return maybeProductListContainer.length > 0;
+            var maybeVariableProductOnArchivePage = trigger.closest('.xt_woovs-archives-product');
+
+            return maybeProductListContainer.length > 0 || maybeVariableProductOnArchivePage.length > 0;
         }
 
         function isSingleProductPage(trigger) {

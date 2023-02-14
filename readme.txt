@@ -6,8 +6,8 @@ Author: XplodedThemes
 Author URI: https://www.xplodedthemes.com
 Tags: woocommerce, variation swatches, color swatches, image swatches, label swatches, product attributes, smart variation swatches, variation swatches for woocommerce
 Requires at least: 4.6
-Tested up to: 6.0
-Stable tag: 1.8.5
+Tested up to: 6.1
+Stable tag: 1.8.6
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,10 @@ Installing "XT Variation Swatches" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.1.8.6 - 14.02.2023
+- **update**: XT Framework update
+- **support**: Better theme support
 
 #### V.1.8.5 - 28.09.2022
 - **support**: PHP 8 support: Removed deprecated warnings
