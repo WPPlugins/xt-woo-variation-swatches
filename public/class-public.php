@@ -209,7 +209,7 @@ class XT_Woo_Variation_Swatches_Public
         wp_register_script(
             $this->core->plugin_slug(),
             $this->core->plugin_url( 'public/assets/js', 'frontend' . XTFW_SCRIPT_SUFFIX . '.js' ),
-            array( 'jquery', 'xt-observers-polyfill' ),
+            array( 'jquery' ),
             $this->core->plugin_version(),
             false
         );
