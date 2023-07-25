@@ -6,8 +6,8 @@ Author: XplodedThemes
 Author URI: https://www.xplodedthemes.com
 Tags: woocommerce, variation swatches, color swatches, image swatches, label swatches, product attributes, smart variation swatches, variation swatches for woocommerce
 Requires at least: 4.6
-Tested up to: 6.1
-Stable tag: 1.8.7
+Tested up to: 6.2
+Stable tag: 1.8.8
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,9 @@ Installing "XT Variation Swatches" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.1.8.8 - 24.07.2023
+- **update**: Freemius SDK update v2.5.10
 
 #### V.1.8.7 - 08.03.2023
 - **support**: Removed xt-observers-polyfill script, since the plugin does not support old browsers anymore.
