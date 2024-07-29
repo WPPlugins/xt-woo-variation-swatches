@@ -13,9 +13,9 @@ $fields[] = array(
     'label'   => esc_html__( 'Disable Ajax Variation Threshold', 'xt-woo-variation-swatches' ),
     'type'    => 'radio-buttonset',
     'choices' => array(
-    '0' => esc_attr__( 'No', 'xt-woo-variation-swatches' ),
-    '1' => esc_attr__( 'Yes', 'xt-woo-variation-swatches' ),
-),
+        '0' => esc_attr__( 'No', 'xt-woo-variation-swatches' ),
+        '1' => esc_attr__( 'Yes', 'xt-woo-variation-swatches' ),
+    ),
     'default' => '0',
 );
 $fields[] = array(
@@ -24,24 +24,24 @@ $fields[] = array(
     'label'           => esc_html__( 'Ajax Variation Threshold', 'xt-woo-variation-swatches' ),
     'type'            => 'slider',
     'choices'         => array(
-    'min'  => '10',
-    'max'  => '1000',
-    'step' => '1',
-),
+        'min'  => '10',
+        'max'  => '1000',
+        'step' => '1',
+    ),
     'default'         => 50,
-    'active_callback' => array( array(
-    'setting'  => 'disable_ajax_variation_threshold',
-    'operator' => '!=',
-    'value'    => '1',
-) ),
+    'active_callback' => array(array(
+        'setting'  => 'disable_ajax_variation_threshold',
+        'operator' => '!=',
+        'value'    => '1',
+    )),
 );
 $fields[] = array(
     'id'      => 'global-features',
     'section' => 'swatch-global',
     'type'    => 'xt-premium',
     'default' => array(
-    'type'  => 'image',
-    'value' => $this->core->plugin_url() . 'admin/customizer/assets/images/swatch-global.png',
-    'link'  => $this->core->plugin_upgrade_url(),
-),
+        'type'  => 'image',
+        'value' => $this->core->plugin_url() . 'admin/customizer/assets/images/swatch-global.png',
+        'link'  => $this->core->plugin_upgrade_url(),
+    ),
 );
