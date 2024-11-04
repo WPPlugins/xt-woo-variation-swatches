@@ -890,7 +890,12 @@ class XT_Woo_Variation_Swatches_Public {
     public function image_id_to_src( $id, $size = 'woocommerce_thumbnail' ) {
         $image = ( $id ? wp_get_attachment_image_src( $id, $size ) : '' );
         $image = ( $image ? $image[0] : $this->core->plugin_url( 'admin/assets/images', 'placeholder.png' ) );
-        return $image;
+        return apply_filters(
+            "xt_woovs_image_id_to_src",
+            $image,
+            $size,
+            $id
+        );
     }
 
     /**
