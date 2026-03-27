@@ -41,7 +41,7 @@ class XT_Woo_Variation_Swatches_Admin_Product {
         add_action( 'save_post', array($this, 'save_post_ajax') );
         add_action( 'admin_head-post.php', array($this, 'enqueue_product_ajax_save_script') );
         add_action( 'admin_head-post-new.php', array($this, 'enqueue_product_ajax_save_script') );
-        $this->registerFields();
+        add_action( 'admin_init', array($this, 'registerFields') );
     }
 
     public function registerFields() {

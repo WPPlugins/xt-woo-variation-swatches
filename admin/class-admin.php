@@ -55,15 +55,6 @@ class XT_Woo_Variation_Swatches_Admin {
      */
     public function __construct( &$core ) {
         $this->core = $core;
-        self::$types = array(array(
-            'id'    => 'single',
-            'title' => esc_html__( 'Single Product', 'xt-woo-variation-swatches' ),
-            'icon'  => 'dashicons-align-left',
-        ), array(
-            'id'    => 'archives',
-            'title' => esc_html__( 'Archives / Shop', 'xt-woo-variation-swatches' ),
-            'icon'  => 'dashicons-grid-view',
-        ));
         add_action( 'admin_enqueue_scripts', array($this, 'enqueue_styles') );
         add_action( 'admin_enqueue_scripts', array($this, 'enqueue_scripts') );
         add_action( 'admin_init', array($this, 'init_attribute_hooks'), 1 );
@@ -320,6 +311,15 @@ class XT_Woo_Variation_Swatches_Admin {
      * Add thumbnail column for attribute term
      */
     public function init_attribute_hooks() {
+        self::$types = array(array(
+            'id'    => 'single',
+            'title' => esc_html__( 'Single Product', 'xt-woo-variation-swatches' ),
+            'icon'  => 'dashicons-align-left',
+        ), array(
+            'id'    => 'archives',
+            'title' => esc_html__( 'Archives / Shop', 'xt-woo-variation-swatches' ),
+            'icon'  => 'dashicons-grid-view',
+        ));
         $attribute_taxonomies = ( function_exists( 'wc_get_attribute_taxonomies' ) ? wc_get_attribute_taxonomies() : array() );
         if ( empty( $attribute_taxonomies ) ) {
             return;

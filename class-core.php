@@ -44,13 +44,13 @@ class XT_Woo_Variation_Swatches extends XT_Framework {
      * @since    1.0.0
      * @access   public
      */
-    public function bootstrap() {
+    public function init() {
         $this->types = array(
             'color' => esc_html__( 'Color', 'xt-woo-variation-swatches' ),
             'image' => esc_html__( 'Image', 'xt-woo-variation-swatches' ),
             'label' => esc_html__( 'Label', 'xt-woo-variation-swatches' ),
         );
-        parent::bootstrap();
+        parent::init();
     }
 
     /**
@@ -63,6 +63,7 @@ class XT_Woo_Variation_Swatches extends XT_Framework {
      * Waiting for a fix from Freemius
      *
      * @return mixed
+     * @throws Freemius_Exception
      * @since    1.0.0
      */
     protected function freemius_access_manager() {
