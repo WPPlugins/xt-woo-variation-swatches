@@ -57,6 +57,7 @@ class XT_Woo_Variation_Swatches_Admin {
         $this->core = $core;
         add_action( 'admin_enqueue_scripts', array($this, 'enqueue_styles') );
         add_action( 'admin_enqueue_scripts', array($this, 'enqueue_scripts') );
+        add_action( 'init', array($this, 'init_types'), 0 );
         add_action( 'admin_init', array($this, 'init_attribute_hooks'), 1 );
         add_action(
             'woocommerce_product_option_terms',
@@ -103,6 +104,21 @@ class XT_Woo_Variation_Swatches_Admin {
 
     public function init_backend_dependencies() {
         $this->product = new XT_Woo_Variation_Swatches_Admin_Product($this->core);
+    }
+
+    /**
+     * Initialize the page types before the customizer fields are registered.
+     */
+    public function init_types() {
+        self::$types = array(array(
+            'id'    => 'single',
+            'title' => esc_html__( 'Single Product', 'xt-woo-variation-swatches' ),
+            'icon'  => 'dashicons-align-left',
+        ), array(
+            'id'    => 'archives',
+            'title' => esc_html__( 'Archives / Shop', 'xt-woo-variation-swatches' ),
+            'icon'  => 'dashicons-grid-view',
+        ));
     }
 
     public function modules( $modules ) {
@@ -311,15 +327,6 @@ class XT_Woo_Variation_Swatches_Admin {
      * Add thumbnail column for attribute term
      */
     public function init_attribute_hooks() {
-        self::$types = array(array(
-            'id'    => 'single',
-            'title' => esc_html__( 'Single Product', 'xt-woo-variation-swatches' ),
-            'icon'  => 'dashicons-align-left',
-        ), array(
-            'id'    => 'archives',
-            'title' => esc_html__( 'Archives / Shop', 'xt-woo-variation-swatches' ),
-            'icon'  => 'dashicons-grid-view',
-        ));
         $attribute_taxonomies = ( function_exists( 'wc_get_attribute_taxonomies' ) ? wc_get_attribute_taxonomies() : array() );
         if ( empty( $attribute_taxonomies ) ) {
             return;
