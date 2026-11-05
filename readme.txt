@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce, variation swatches, color swatches, image swatches, label swatches, product attributes, smart variation swatches, variation swatches for woocommerce
 Requires at least: 4.6
 Tested up to: 7.1
-Stable tag: 1.9.13
+Stable tag: 1.9.14
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,10 @@ Installing "XT Variation Swatches" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.1.9.14 - 2026-11-05
+- **fix**: Ajax add to cart on single product pages no longer gets stuck when a product has a required add-on field that is conditionally hidden, such as a PPOM (Product Addons & Fields) field shown only for one option. The button now adds the product instead of doing nothing.
+- **update**: XT Framework 2.5.20, which includes the add to cart fix above, plus 2.5.18 and 2.5.19 hardening: output escaping and sanitized request values in settings, metabox and customizer fields, safe admin redirects, XTFW_ prefixed framework classes (old names kept as aliases), and System Status no longer contacting external IP/TLS services
 
 #### V.1.9.13 - 2026-10-21
 - **update**: XT Framework 2.5.17, making the System Status IP and TLS lookups opt-in, updating Select2 to 4.1.0, SelectWoo to 1.0.10 and the alpha color picker to 3.0.4, removing the unused Xirki telemetry module, and hardening settings preview requests and saved settings values

@@ -3,9 +3,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'XT_Framework_Plugin' ) ) {
+if ( ! class_exists( 'XTFW_Plugin' ) ) {
 
-	class XT_Framework_Plugin {
+	class XTFW_Plugin {
 
 		public $version;
 		public $name;
@@ -126,4 +126,10 @@ if ( ! class_exists( 'XT_Framework_Plugin' ) ) {
 			}
 		}
 	}
+
+	// xtfw-legacy-alias:start -- Keeps the pre-2.5.19 class name working for plugins bundling an older copy.
+	if ( ! class_exists( 'XT_Framework_Plugin', false ) ) {
+		class_alias( 'XTFW_Plugin', 'XT_Framework_Plugin' );
+	}
+	// xtfw-legacy-alias:end
 }
