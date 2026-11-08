@@ -152,6 +152,13 @@ class XT_Woo_Variation_Swatches_Public {
     }
 
     /**
+     * Stack of product templates being rendered, each noting which product blocks it contains.
+     *
+     * @var array
+     */
+    private $block_templates = array();
+
+    /**
      * Register the stylesheets for the public-facing side of the site.
      *
      * @since    1.0.0

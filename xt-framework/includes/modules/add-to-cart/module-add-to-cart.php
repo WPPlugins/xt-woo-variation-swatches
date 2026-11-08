@@ -159,15 +159,26 @@ if ( ! class_exists( 'XTFW_Module_Add_To_Cart' ) ) {
                 XTFW_VERSION
             );
 
+            // Footer: nothing here has to run before the page renders (WordPress still moves it to
+            // the head if a head script depends on it).
             wp_enqueue_script(
                 $this->prefix(),
                 $this->url('assets/js', 'add-to-cart'.XTFW_SCRIPT_SUFFIX . '.js'),
                 $deps,
                 XTFW_VERSION,
-                false
+                true
             );
 
             wp_localize_script($this->prefix(), 'XT_ATC', $this->get_script_vars());
+
+            // Replays WooCommerce block cart events (Store API) as the classic jQuery cart events
+            wp_enqueue_script(
+                $this->prefix('cart-bridge'),
+                $this->url('assets/js', 'cart-bridge'.XTFW_SCRIPT_SUFFIX . '.js'),
+                array($this->prefix()),
+                XTFW_VERSION,
+                true
+            );
 
             if(is_customize_preview()) {
 

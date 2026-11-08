@@ -7,7 +7,7 @@ Author URI: https://www.xplodedthemes.com
 Tags: woocommerce, variation swatches, color swatches, image swatches, label swatches, product attributes, smart variation swatches, variation swatches for woocommerce
 Requires at least: 4.6
 Tested up to: 7.1
-Stable tag: 1.9.14
+Stable tag: 1.9.15
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,10 @@ Installing "XT Variation Swatches" can be done by following these steps:
 3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+#### V.1.9.15 - 2026-11-08
+- **new**: (Pro) Archive swatches now appear in WooCommerce block product grids (Product Collection / Product Template), as used by block themes. Always visible and catalog mode swatches show under the product price; hover, click, modal and drawer modes open from the product's add to cart button, as in the classic shop loop. Selecting a variation updates the card's price and image. The classic shop loop is unchanged.
+- **update**: XT Framework 2.6.0: when products are added or removed with WooCommerce blocks (Product Button, Add to Cart with Options, the Mini Cart), the cart now refreshes right away so other XT features such as the Floating Cart update without a page reload, and the storefront no longer loads jQuery in the page head for touch detection
 
 #### V.1.9.14 - 2026-11-05
 - **fix**: Ajax add to cart on single product pages no longer gets stuck when a product has a required add-on field that is conditionally hidden, such as a PPOM (Product Addons & Fields) field shown only for one option. The button now adds the product instead of doing nothing.

@@ -54,6 +54,7 @@ if ( !defined( 'ABSPATH' ) ) {
  *      ...
  *   ),
  *   'wc_hpos'      => false // true by default, only applies if plugin depends on WooCommerce
+ *   'wc_cart_checkout_blocks' => true // Cart and Checkout blocks compatibility; nothing is declared by default
  *   'top_menu'     => false
  *   'file'         => __FILE__
  * );
@@ -529,7 +530,7 @@ abstract class XTFW_Framework {
             xtfw_dir_url( XTFW_DIR_ASSETS ) . '/js/jquery.ajaxqueue-min.js',
             array('jquery'),
             XTFW_VERSION,
-            false
+            true
         );
         wp_register_script(
             'xt-jquery-touch',
@@ -593,24 +594,36 @@ abstract class XTFW_Framework {
             XTFW_VERSION,
             false
         );
-        if ( !wp_script_is( 'xtfw-inline' ) ) {
-            if ( !is_admin() ) {
-                wp_add_inline_script( 'xtfw-inline', '
+        if ( !is_admin() ) {
+            // Touch detection needs no jQuery: a dependency-free head script, so the storefront
+            // no longer loads jQuery in the <head> just for this.
+            if ( !wp_script_is( 'xtfw-head', 'registered' ) ) {
+                wp_register_script(
+                    'xtfw-head',
+                    false,
+                    array(),
+                    XTFW_VERSION,
+                    false
+                );
+                wp_add_inline_script( 'xtfw-head', '
                     window.XT = (typeof window.XT !== "undefined") ? window.XT : {};
-        
+
                     XT.isTouchDevice = function () {
                         return ("ontouchstart" in document.documentElement);
                     };
-                    
-                    (function( $ ) {
-                        if (XT.isTouchDevice()) {
-                            $("html").addClass("xtfw-touchevents");
-                        }else{        
-                            $("html").addClass("xtfw-no-touchevents");
-                        }
-                    })( jQuery );
+
+                    document.documentElement.classList.add(XT.isTouchDevice() ? "xtfw-touchevents" : "xtfw-no-touchevents");
                 ' );
-            } else {
+            }
+            wp_enqueue_script( 'xtfw-head' );
+            wp_enqueue_style( 'xtfw-inline' );
+            // xtfw-inline (which depends on jQuery) is only printed when something attached code to it.
+            add_action( 'wp_head', array($this, 'maybe_enqueue_inline_script'), 8 );
+            add_action( 'wp_footer', array($this, 'maybe_enqueue_inline_script'), 19 );
+            return;
+        }
+        if ( !wp_script_is( 'xtfw-inline' ) ) {
+            if ( is_admin() ) {
                 wp_add_inline_script( 'xtfw-inline', '
                     (function( $ ) {
                         $(function() {
@@ -628,6 +641,23 @@ abstract class XTFW_Framework {
         }
         wp_enqueue_style( 'xtfw-inline' );
         wp_enqueue_script( 'xtfw-inline' );
+    }
+
+    /**
+     * Front end: print xtfw-inline (and its jQuery dependency) only when code was attached to it,
+     * checked just before WordPress prints the head scripts and again before the footer scripts.
+     *
+     * @since    2.6.0
+     * @access   public
+     */
+    public function maybe_enqueue_inline_script() {
+        $scripts = wp_scripts();
+        if ( wp_script_is( 'xtfw-inline', 'enqueued' ) || !wp_script_is( 'xtfw-inline', 'registered' ) ) {
+            return;
+        }
+        if ( $scripts->get_data( 'xtfw-inline', 'before' ) || $scripts->get_data( 'xtfw-inline', 'after' ) ) {
+            wp_enqueue_script( 'xtfw-inline' );
+        }
     }
 
     /**
@@ -2100,6 +2130,11 @@ abstract class XTFW_Framework {
     function wc_declare_compatibility() {
         if ( class_exists( '\\Automattic\\WooCommerce\\Utilities\\FeaturesUtil' ) ) {
             \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', $this->plugin_file(), $this->plugin()->wc_hpos() );
+            // Plugins opt in (or out) once their support for the Cart and Checkout blocks is verified.
+            $cart_checkout_blocks = ( method_exists( $this->plugin(), 'wc_cart_checkout_blocks' ) ? $this->plugin()->wc_cart_checkout_blocks() : null );
+            if ( null !== $cart_checkout_blocks ) {
+                \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', $this->plugin_file(), (bool) $cart_checkout_blocks );
+            }
         }
     }
 

@@ -76,6 +76,14 @@
         self.original_price = self.$product.find('.price').first().html();
         self.price_selector = self.is_archive_product ? '.price' : '.summary .price';
 
+        // Block product grids: the product-price block has no .price class
+        self.is_block_product = self.is_archive_product && self.$product.hasClass('wc-block-product');
+
+        if(self.is_block_product) {
+            self.price_selector = '.wc-block-components-product-price';
+            self.original_price = self.$product.find(self.price_selector).first().html();
+        }
+
         self.product_variations = self.$form.data("product_variations");
         self.is_ajax_variation = !self.product_variations;
 
@@ -289,6 +297,11 @@
 
                         if($image.length === 0) {
                             $image = self.$product.find('img.wp-post-image');
+
+                            // Block product grids (woocommerce/product-image)
+                            if($image.length === 0) {
+                                $image = self.$product.find('.wc-block-components-product-image img').first();
+                            }
                         }
                     }
                 }
@@ -542,7 +555,11 @@
                     var $price = self.$product.find(self.price_selector).first();
                     var is_variation_price = $price.closest('.woocommerce-variation-price').length > 0;
 
-                    if((variation.price_html !== '') && $price.length && !is_variation_price) {
+                    if((variation.price_html !== '') && $price.length && !is_variation_price && self.is_block_product) {
+
+                        $price.html($(variation.price_html).filter('.price').html());
+
+                    } else if((variation.price_html !== '') && $price.length && !is_variation_price) {
 
                         var price_tag = $price.prop("tagName");
 

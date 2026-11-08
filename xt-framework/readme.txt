@@ -16,6 +16,11 @@ It takes care of basic plugin hooks, admin tabs, customizer fields, plugin setti
 
 == Changelog ==
 
+#### V.2.6.0 - 07.11.2026
+- **new**: Cart bridge for block stores. When products are added or removed with WooCommerce blocks (Product Button, Add to Cart with Options, the Mini Cart), the cart fragments are refreshed and the classic added_to_cart and wc_fragments_refreshed events are fired, so the Floating Cart and other XT features update right away instead of after a page reload.
+- **update**: The storefront no longer loads jQuery in the page head for the framework's touch detection, which is now a small script without dependencies. The add to cart module and the ajax queue helper load in the footer.
+- **dev**: Plugins can declare Cart and Checkout blocks compatibility with the wc_cart_checkout_blocks parameter. Nothing is declared by default.
+
 #### V.2.5.20 - 05.11.2026
 - **fix**: Ajax add to cart no longer blocks single products whose required add-on field is conditionally hidden. Fields hidden with visibility:hidden, such as PPOM conditional fields, are now skipped by the required-field check instead of stopping the request without a message.
 
