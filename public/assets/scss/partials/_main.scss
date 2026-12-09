@@ -1,6 +1,5 @@
 body {
-	&.xt_woovs-enable-qv .xt_woovs-hidden,
-	&:not(.xt_woovs-enable-qv) div:not(.quick-view) .xt_woovs-hidden{
+	div:not(.quick-view) .xt_woovs-hidden.xt_woovs-hidden{
 		display: none !important;
 		visibility: hidden !important;
 	}
@@ -23,7 +22,7 @@ body {
 		}
 	}
 
-	&:not(.xt_woovs-attr-label-above){
+	&.xt_woovs-swatches-wrap{
 
 		.variations{
 			width: inherit!important;
@@ -44,7 +43,7 @@ body {
 	}
 	&.xt_woovs-align-center{
 
-		&:not(.xt_woovs-attr-label-above){
+		&.xt_woovs-swatches-wrap{
 			table.variations {
 				margin: 0 auto;
 			}
@@ -66,7 +65,7 @@ body {
 			text-align: right;
 		}
 
-		&:not(.xt_woovs-attr-label-above){
+		&.xt_woovs-swatches-wrap{
 			table.variations {
 				margin: 0 0 0 auto;
 			}
@@ -169,10 +168,6 @@ body {
 		line-height: initial;
 		vertical-align: top;
 
-		figcaption {
-			overflow: hidden;
-			padding: 5px 0 5px;
-		}
 
 		&.xt_woovs-round .swatch-inner{
 			&,
@@ -192,17 +187,6 @@ body {
 				-moz-border-radius: 5px;
 				border-radius: 5px;
 			}
-		}
-
-		&.xt_woovs-has-tooltip .swatch-color-name,
-		&.xt_woovs-has-tooltip .swatch-image-name {
-			display: none;
-		}
-
-		.swatch-color-name,
-		.swatch-image-name {
-			margin-top: 5px;
-			display: block;
 		}
 
 		.swatch-inner {
@@ -234,10 +218,6 @@ body {
 
 	&.xt_woovs-reset-visible{
 		display:block!important;
-	}
-
-	.xt_woovs-catalog-mode &{
-		display:none!important;
 	}
 
 	.xt_woovs-reset-hide &{

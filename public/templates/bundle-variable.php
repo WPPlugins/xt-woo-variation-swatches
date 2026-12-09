@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 /**
  * This file is used to markup the bundled product variable add to cart.
@@ -30,7 +33,7 @@ $form_classes = xt_woo_variation_swatches()->frontend()->get_form_classes();
 $wrap_classes = xt_woo_variation_swatches()->frontend()->get_wrap_classes();
 ?>
 
-<div class="variations_form cart bundled_item_cart_content <?php echo esc_attr($form_classes); ?>" data-title="<?php echo esc_attr( $bundled_item->get_title() ); ?>" data-product_title="<?php echo esc_attr( $bundled_item->get_product()->get_title() ); ?>" data-visible="<?php echo $bundled_item->is_visible() ? 'yes' : 'no'; ?>" data-optional_suffix="<?php echo esc_attr( $bundled_item->get_optional_suffix() ); ?>" data-optional="<?php echo $bundled_item->is_optional() ? 'yes' : 'no'; ?>" data-type="<?php echo $bundled_product->get_type(); ?>" data-product_variations="<?php echo htmlspecialchars( json_encode( $bundled_product_variations ) ); ?>" data-bundled_item_id="<?php echo $bundled_item->get_id(); ?>" data-custom_data="<?php echo esc_attr( json_encode( $custom_product_data ) ); ?>" data-product_id="<?php echo $bundled_product_id; ?>" data-bundle_id="<?php echo $bundle_id; ?>" <?php echo $bundled_item->is_optional() && ! $bundled_item->is_optional_checked() ? 'style="display:none"' : ''; ?>>
+<div class="variations_form cart bundled_item_cart_content <?php echo esc_attr($form_classes); ?>" data-title="<?php echo esc_attr( $bundled_item->get_title() ); ?>" data-product_title="<?php echo esc_attr( $bundled_item->get_product()->get_title() ); ?>" data-visible="<?php echo $bundled_item->is_visible() ? 'yes' : 'no'; ?>" data-optional_suffix="<?php echo esc_attr( $bundled_item->get_optional_suffix() ); ?>" data-optional="<?php echo $bundled_item->is_optional() ? 'yes' : 'no'; ?>" data-type="<?php echo esc_attr( $bundled_product->get_type() ); ?>" data-product_variations="<?php echo wc_esc_json( wp_json_encode( $bundled_product_variations ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped for an attribute by wc_esc_json(). ?>" data-bundled_item_id="<?php echo esc_attr( $bundled_item->get_id() ); ?>" data-custom_data="<?php echo esc_attr( wp_json_encode( $custom_product_data ) ); ?>" data-product_id="<?php echo esc_attr( $bundled_product_id ); ?>" data-bundle_id="<?php echo esc_attr( $bundle_id ); ?>" <?php echo $bundled_item->is_optional() && ! $bundled_item->is_optional_checked() ? 'style="display:none"' : ''; ?>>
 
     <div class="<?php echo esc_attr($wrap_classes); ?>">
 
@@ -42,20 +45,22 @@ $wrap_classes = xt_woo_variation_swatches()->frontend()->get_wrap_classes();
                 $is_attribute_value_configurable = $bundled_item->display_product_variation_attribute_dropdown( $attribute_name );
 
                 ?>
-                <tr class="attribute_options <?php echo $is_attribute_value_configurable ? 'attribute_value_configurable' : 'attribute_value_static' ; ?>" data-attribute="<?php echo esc_attr( sanitize_title( $attribute_name ) ) . '_' . $bundled_item->get_id(); ?>" data-attribute_label="<?php echo esc_attr( wc_attribute_label( $attribute_name ) ); ?>">
+                <tr class="attribute_options <?php echo $is_attribute_value_configurable ? 'attribute_value_configurable' : 'attribute_value_static' ; ?>" data-attribute="<?php echo esc_attr( sanitize_title( $attribute_name ) . '_' . $bundled_item->get_id() ); ?>" data-attribute_label="<?php echo esc_attr( wc_attribute_label( $attribute_name ) ); ?>">
                     <td class="label">
-                        <label for="<?php echo esc_attr( sanitize_title( $attribute_name ) ) . '_' . $bundled_item->get_id(); ?>"><?php
+                        <label for="<?php echo esc_attr( sanitize_title( $attribute_name ) . '_' . $bundled_item->get_id() ); ?>"><?php
 
-                            echo wc_attribute_label( $attribute_name );
+                            echo esc_html( wc_attribute_label( $attribute_name ) );
 
                             if ( $is_attribute_value_configurable ) {
-                                ?> <abbr class="required" title="<?php _e( 'Required option', 'woocommerce-product-bundles' ); ?>">*</abbr><?php
+                                ?> <abbr class="required" title="<?php esc_attr_e( 'Required option', 'xt-woo-variation-swatches' ); ?>">*</abbr><?php
                             }
 
                             ?></label>
                     </td>
                     <td class="value"><?php
 
+                        // Markup built and escaped by WooCommerce Product Bundles.
+                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         echo wc_pb_template_bundled_variation_attribute_options( array(
                             'options'      => $options,
                             'attribute'    => $attribute_name,

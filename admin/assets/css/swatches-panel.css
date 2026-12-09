@@ -1,0 +1,143 @@
+/* Variation Swatches on the XT Framework 3 panel: the product tab's attribute cards and the attribute
+   term list's Swatch column. Uses the framework's tokens (inside .xtfw) with fallbacks for the list. */
+
+/* Swatch chip (term lists and the product tab). */
+.xt-woovs-chip {
+	--c: transparent;
+	display: inline-grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: var(--c);
+	box-shadow: inset 0 0 0 1px rgba(16, 21, 31, 0.12), 0 1px 2px rgba(16, 21, 31, 0.08);
+	overflow: hidden;
+	vertical-align: middle;
+	transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s;
+}
+.xt-woovs-chip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.xt-woovs-chip.is-image { border-radius: 8px; }
+.xt-woovs-chip.is-image.is-own { background: #eef3f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231373b7' stroke-width='1.5'%3E%3Crect x='4.5' y='5.5' width='15' height='13' rx='2'/%3E%3Cpath d='m4.5 15 4-4 4 4 2.5-2.5 4.5 4.5'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.xt-woovs-chip.is-empty {
+	background: repeating-conic-gradient(#e7e9ee 0% 25%, #fff 0% 50%) 50% / 10px 10px;
+	box-shadow: inset 0 0 0 1px rgba(16, 21, 31, 0.1);
+}
+.xt-woovs-chip.is-label {
+	width: auto;
+	min-width: 30px;
+	height: 26px;
+	padding: 0 10px;
+	border-radius: 7px;
+	background: #fff;
+	font-size: 12px;
+	font-weight: 560;
+	color: #1d2229;
+	white-space: nowrap;
+	max-width: 140px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+tr:hover .xt-woovs-chip,
+.xt-woovs-term:hover .xt-woovs-chip { transform: scale(1.06); box-shadow: inset 0 0 0 1px rgba(16, 21, 31, 0.14), 0 4px 10px -4px rgba(16, 21, 31, 0.3); }
+
+/* Term list column. */
+.column-xt_woovs_swatch { width: 120px; }
+.xt-woovs-cell { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.xt-woovs-tip { font-size: 11px; line-height: 1.3; color: #636a75; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 782px) {
+	.wp-list-table .column-xt_woovs_swatch { display: table-cell !important; width: 52px; }
+	.wp-list-table .column-xt_woovs_swatch .xt-woovs-tip { display: none; }
+}
+
+/* Product tab. */
+.xtfw .xt-woovs-attrs { display: grid; gap: 12px; width: 100%; transition: opacity 0.2s; }
+.xtfw .xt-woovs-attrs.is-loading { opacity: 0.6; }
+.xtfw .xt-woovs-attr {
+	border: 1px solid var(--border, #e3e6eb);
+	border-radius: var(--r-card, 14px);
+	background: var(--surface, #fff);
+	box-shadow: var(--lift, 0 1px 2px rgba(16, 21, 31, 0.05));
+	overflow: hidden;
+	animation: xt-woovs-in 0.3s var(--ease, ease) both;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+.xtfw .xt-woovs-attr.is-on { border-color: #cfe0ef; }
+.xtfw .xt-woovs-attr-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 16px; }
+.xtfw .xt-woovs-attr-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.xtfw .xt-woovs-attr-title b { font-size: 14px; font-weight: 640; color: var(--text, #1d2229); }
+.xtfw .xt-woovs-pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2, #f6f7f9); color: var(--text-2, #4b525c); }
+.xtfw .xt-woovs-attr-note { margin: 0; padding: 0 16px 14px; }
+.xtfw .xt-woovs-attr-body { display: grid; gap: 12px; padding: 0 16px 14px; animation: xt-woovs-open 0.28s var(--ease, ease) both; }
+.xtfw .xt-woovs-attr-foot { padding: 10px 16px; border-top: 1px solid var(--border, #e3e6eb); background: var(--surface-2, #f6f7f9); }
+.xtfw .xt-woovs-muted { color: var(--text-3, #636a75); font-size: var(--fs-sm, 13px); }
+
+.xtfw .xt-woovs-looks { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; }
+.xtfw .xt-woovs-f { display: grid; gap: 6px; min-width: 0; }
+.xtfw .xt-woovs-f.is-wide { grid-column: 1 / -1; }
+.xtfw .xt-woovs-f-label { font-size: var(--fs-xs, 12px); font-weight: 600; color: var(--text-2, #4b525c); }
+
+.xtfw .xt-woovs-terms { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border: 1px solid var(--border, #e3e6eb); border-radius: 12px; overflow: hidden; }
+.xtfw .xt-woovs-term { margin: 0; border-top: 1px solid var(--border, #e3e6eb); background: var(--surface, #fff); transition: background-color 0.18s; }
+.xtfw .xt-woovs-term:first-child { border-top: 0; }
+.xtfw .xt-woovs-term:hover,
+.xtfw .xt-woovs-term.is-open { background: #fbfcfd; }
+.xtfw .xt-woovs-term-main {
+	display: grid;
+	grid-template-columns: auto minmax(80px, 1fr) auto minmax(140px, 1.2fr) auto;
+	align-items: center;
+	gap: 10px 14px;
+	padding: 10px 12px;
+}
+.xtfw .xt-woovs-term-name { font-weight: 560; color: var(--text, #1d2229); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xtfw .xt-woovs-term-value { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.xtfw .xt-woovs-term-value .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.xtfw .xt-woovs-term-value .color-hint { display: none; }
+/* One custom colour per term here: the theme palette stays on the attribute terms themselves. */
+.xtfw .xt-woovs-term-value .swatches > .swatch:not(.custom) { display: none; }
+.xtfw .xt-woovs-term-value .swatch-label { font-variant-numeric: tabular-nums; color: var(--text-2, #4b525c); }
+.xtfw .xt-woovs-term-value .xt-woovs-muted { font-size: var(--fs-xs, 12px); }
+.xtfw .xt-woovs-term-looks { padding: 4px 12px 14px; animation: xt-woovs-open 0.24s var(--ease, ease) both; }
+.xtfw .xt-woovs-more { position: relative; white-space: nowrap; }
+.xtfw .xt-woovs-more.has-dot::after { content: ""; position: absolute; top: 4px; right: 2px; width: 6px; height: 6px; border-radius: 50%; background: var(--xt-action, #1373b7); }
+
+.xtfw .xt-woovs-empty { display: grid; justify-items: start; gap: 10px; padding: 16px; border: 1px dashed var(--border-strong, #cfd4db); border-radius: var(--r-card, 14px); background: var(--surface-2, #f6f7f9); color: var(--text-2, #4b525c); }
+.xtfw .xt-woovs-empty p { margin: 0; max-width: 60ch; }
+.xtfw .xt-woovs-empty.is-error { border-style: solid; border-color: #f0c2c2; background: #fff6f6; color: #8f1d1d; }
+.xtfw .xt-woovs-skel { display: block; width: 100%; height: 56px; border-radius: 10px; background: linear-gradient(90deg, #eef0f3 25%, #f7f8fa 50%, #eef0f3 75%) 0 0 / 200% 100%; animation: xt-woovs-shine 1.2s linear infinite; }
+
+/* Narrow panels (phones, the product box): name and chip on top, then the type, the value and the
+   Shape & tooltip toggle on their own lines. */
+@container (max-width: 640px) {
+	.xtfw .xt-woovs-term-main { grid-template-columns: auto minmax(0, 1fr); }
+	.xtfw .xt-woovs-term-type,
+	.xtfw .xt-woovs-term-value,
+	.xtfw .xt-woovs-term-main > .xt-woovs-more { grid-column: 1 / -1; }
+	.xtfw .xt-woovs-term-main > .xt-woovs-more { justify-self: start; }
+	.xtfw .xt-woovs-term-type { display: flex; width: 100%; }
+	.xtfw .xt-woovs-term-type > button { flex: 1 1 0; min-width: 0; padding-inline: 6px; }
+}
+@media (max-width: 600px) {
+	.xtfw .xt-woovs-term-main { grid-template-columns: auto minmax(0, 1fr); }
+	.xtfw .xt-woovs-term-type,
+	.xtfw .xt-woovs-term-value,
+	.xtfw .xt-woovs-term-main > .xt-woovs-more { grid-column: 1 / -1; }
+	.xtfw .xt-woovs-term-main > .xt-woovs-more { justify-self: start; }
+	.xtfw .xt-woovs-term-type { display: flex; width: 100%; }
+	.xtfw .xt-woovs-term-type > button { flex: 1 1 0; min-width: 0; padding-inline: 6px; }
+	.xtfw .xt-woovs-attr-type { width: 100%; }
+}
+
+@keyframes xt-woovs-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes xt-woovs-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes xt-woovs-shine { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+	.xt-woovs-chip,
+	.xtfw .xt-woovs-attr,
+	.xtfw .xt-woovs-attr-body,
+	.xtfw .xt-woovs-term-looks,
+	.xtfw .xt-woovs-skel { animation: none; transition: none; }
+	tr:hover .xt-woovs-chip,
+	.xt-woovs-term:hover .xt-woovs-chip { transform: none; }
+}

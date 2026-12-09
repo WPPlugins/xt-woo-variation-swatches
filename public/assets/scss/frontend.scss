@@ -1,9 +1,6 @@
+// Free build: product page swatches. The Pro build (includes/pro/assets/scss) adds shop and
+// category grid swatches, tooltips, captions and the other Pro styles.
 @import "partials/variables";
 @import "partials/main";
-@import "partials/single";
-@import "partials/archives";
-@import "partials/archive-product";
-@import "partials/on-demand";
 @import "partials/single-product";
 @import "partials/behavior";
-@import "partials/tooltips";

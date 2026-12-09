@@ -44,6 +44,26 @@ class XT_Woo_Variation_Swatches extends XT_Framework {
      * @since    1.0.0
      * @access   public
      */
+    public function bootstrap() {
+        // Helpers the Framework 3 settings schema calls (harmless on an older framework copy).
+        require_once __DIR__ . '/admin/settings-schema-functions.php';
+        parent::bootstrap();
+        // Framework 3 parts (settings app preview, Insights). With a 2.x framework copy running, swatches
+        // run exactly as 1.9 did: Customizer settings, same storefront.
+        // Needs 3.0.0.22 (storage-compatible reads); an older 3.x copy elected by another plugin runs the 1.9 path.
+        if ( defined( 'XTFW_VERSION' ) && version_compare( XTFW_VERSION, '3.0.0.22', '>=' ) && class_exists( 'XTFW\\Settings\\Legacy_Reads' ) && method_exists( $this, 'options' ) && $this->options() ) {
+            require_once __DIR__ . '/includes/class-xt-woovs-v3.php';
+            $this->v3_glue = new XT_Woo_Variation_Swatches_V3($this);
+        }
+    }
+
+    /**
+     * Framework 3 glue.
+     *
+     * @var XT_Woo_Variation_Swatches_V3|null
+     */
+    protected $v3_glue = null;
+
     public function init() {
         $this->types = array(
             'color' => esc_html__( 'Color', 'xt-woo-variation-swatches' ),

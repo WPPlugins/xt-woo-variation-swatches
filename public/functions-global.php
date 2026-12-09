@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 function xt_woovs_option( $id, $default = null ) {
 
@@ -64,7 +67,8 @@ function xt_woovs_enabled_in_quick_views() {
 
     $is_ajax = xt_woo_variation_swatches()->doing_ajax();
 
-    if($is_ajax && !xt_woo_variation_swatches()->access_manager()->can_use_premium_code__premium_only()) {
+    // Swatches in quick views (Ajax) come with Pro (includes/pro/class-xt-woovs-pro-public.php).
+    if($is_ajax && !apply_filters('xt_woovs_quick_views', false)) {
         return false;
     }
     return true;

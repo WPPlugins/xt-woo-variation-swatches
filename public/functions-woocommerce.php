@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 // Override WooCommerce variable add to cart function
 if (!function_exists('woocommerce_variable_add_to_cart')) {
 
@@ -53,7 +56,7 @@ if (!function_exists('wc_cp_composited_product_details_variable')) {
         if ( ! $product_variations ) {
 
             ?><div class="component_data" data-component_set="false" data-price="0" data-regular_price="0" data-product_type="unavailable-product">
-            <?php _e( 'This item is currently unavailable.', 'woocommerce-composite-products' ); ?>
+            <?php esc_html_e( 'This item is currently unavailable.', 'xt-woo-variation-swatches' ); ?>
             </div><?php
 
         } else {

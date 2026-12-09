@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $form_classes = xt_woo_variation_swatches()->frontend()->get_form_classes();
 $wrap_classes = xt_woo_variation_swatches()->frontend()->get_wrap_classes();
 ?>
-<div class="variations_form details component_data <?php echo esc_attr($form_classes); ?>" data-price="0" data-regular_price="0" data-product_type="variable" data-product_variations="<?php echo htmlspecialchars( json_encode( $product_variations ) ); ?>" data-custom="<?php echo esc_attr( json_encode( $custom_data ) ); ?>"><?php
+<div class="variations_form details component_data <?php echo esc_attr($form_classes); ?>" data-price="0" data-regular_price="0" data-product_type="variable" data-product_variations="<?php echo wc_esc_json( wp_json_encode( $product_variations ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped for an attribute by wc_esc_json(). ?>" data-custom="<?php echo esc_attr( wp_json_encode( $custom_data ) ); ?>"><?php
 
     /**
      * 'woocommerce_composited_product_details' hook.
@@ -56,8 +56,8 @@ $wrap_classes = xt_woo_variation_swatches()->frontend()->get_wrap_classes();
                 <tr class="attribute_options" data-attribute="<?php echo esc_attr( sanitize_title( $attribute_name ) ); ?>" data-attribute_label="<?php echo esc_attr( wc_attribute_label( $attribute_name ) ); ?>">
                     <td class="label">
                         <label for="<?php echo esc_attr( sanitize_title( $attribute_name ) ); ?>">
-                            <?php echo wc_attribute_label( $attribute_name ); ?><span>:</span>
-                            <abbr class="required" title="<?php _e( 'Required option', 'xt-woo-variation-swatches' ); ?>">*</abbr>
+                            <?php echo esc_html( wc_attribute_label( $attribute_name ) ); ?><span>:</span>
+                            <abbr class="required" title="<?php esc_attr_e( 'Required option', 'xt-woo-variation-swatches' ); ?>">*</abbr>
                         </label>
                         <?php if(!empty($default_option)): ?>
                             <span class="xt_woovs-attribute-value"><?php echo esc_html($default_option);?></span>
@@ -65,6 +65,8 @@ $wrap_classes = xt_woo_variation_swatches()->frontend()->get_wrap_classes();
                     </td>
                     <td class="value">
                     <?php
+                        // Markup built and escaped by WooCommerce Composite Products.
+                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         echo wc_cp_composited_single_variation_attribute_options( array(
                             'options'    => $options,
                             'attributes' => $attributes,

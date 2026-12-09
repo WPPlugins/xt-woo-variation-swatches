@@ -1,6 +1,8 @@
 
 .xt_woovs-single-product{
 
+	// The class sits on the form itself (and on a wrapper in older templates).
+	&.xt_woovs-hide-variation-price,
 	.xt_woovs-hide-variation-price {
 		.single_variation_wrap{
 			.woocommerce-variation-price{
@@ -32,17 +34,6 @@
 			text-transform: capitalize;
 		}
 
-		&.xt_woovs-attr-show-selected {
-
-			.label label > span{
-				display: inline-block;
-			}
-			.xt_woovs-attribute-value{
-				opacity: 1;
-				visibility: visible;
-			}
-		}
-
 		&.xt_woovs-attr-label-inherit {
 			.variations {
 				.label{
@@ -54,29 +45,6 @@
 					width:100%;
 				}
 				.xt_woovs-attribute-value {
-					display: block;
-				}
-			}
-		}
-
-		&.xt_woovs-attr-label-above {
-			.variations {
-				.label,
-				.value {
-					display: block;
-					label{
-						display:inline-block;
-					}
-				}
-			}
-		}
-
-		&.xt_woovs-attr-label-hidden {
-			.variations {
-				.label{
-					display: none;
-				}
-				.value {
 					display: block;
 				}
 			}
@@ -127,21 +95,6 @@
 			&.xt_woovs-swatch-flex {
 				flex: var(--xt-woovs-single-label-flex) 0 calc((100% / var(--xt-woovs-single-labels-per-row)) - var(--xt-woovs-single-swatch-hgap));
 
-				.xt_woovs-featured-2 & {
-					flex: var(--xt-woovs-single-label-flex) 0 calc((100% / calc(var(--xt-woovs-single-labels-per-row) * 0.9)) - var(--xt-woovs-single-swatch-hgap));
-				}
-
-				.xt_woovs-featured-3 & {
-					flex: var(--xt-woovs-single-label-flex) 0 calc((100% / calc(var(--xt-woovs-single-labels-per-row) * 0.8)) - var(--xt-woovs-single-swatch-hgap));
-				}
-
-				.xt_woovs-featured-4 & {
-					flex: var(--xt-woovs-single-label-flex) 0 calc((100% / calc(var(--xt-woovs-single-labels-per-row) * 0.7)) - var(--xt-woovs-single-swatch-hgap));
-				}
-
-				.xt_woovs-featured-5 & {
-					flex: var(--xt-woovs-single-label-flex) 0 calc((100% / calc(var(--xt-woovs-single-labels-per-row) * 0.6)) - var(--xt-woovs-single-swatch-hgap));
-				}
 			}
 
 			.xtfw-no-touchevents &:not(.xt_woovs-selected):not(.xt_woovs-disabled):hover {
