@@ -143,7 +143,11 @@
                     var has_selected = $(this).find('.xt_woovs-selected').length > 0;
 
                     if (!has_selected) {
-                        var swatch = $(this).find('.swatch:not(.xt_woovs-disabled):not(.xt_woovs-selected)').first();
+                        var swatch = $(this).find('.swatch:not(.xt_woovs-disabled):not(.xt_woovs-selected):not(.xt_woovs-soldout)').first();
+
+                        if ( ! swatch.length ) {
+                            swatch = $(this).find('.swatch:not(.xt_woovs-disabled):not(.xt_woovs-selected)').first();
+                        }
 
                         if (swatch.length) {
 
@@ -350,6 +354,79 @@
                 $this.trigger('xt_woovs_items_updated');
 
             });
+
+            self.markSoldOut();
+        };
+
+        /**
+         * Sold out, but still on sale (active): the swatch gets the disabled look and stays
+         * clickable (class xt_woovs-soldout), so the shopper can pick it and reach the plugin that
+         * handles sold-out shoppers (XT Framework's sold-out action contract: the variation data
+         * carries `xtfw_sold_out_action`), or when "Hide out of stock variations" is on. A value is
+         * sold out when every active variation matching it, and the other choices made, is out of
+         * stock.
+         */
+        self.markSoldOut = function() {
+
+            self.$swatches.find('.swatch.xt_woovs-soldout').removeClass('xt_woovs-soldout');
+
+            var list = self.product_variations;
+
+            if ( ! Array.isArray( list ) || ! list.length ) {
+                return;
+            }
+
+            var hideOos = self.$swatches_wrap.hasClass('xt_woovs-soldout-oos');
+            var chosen = {};
+
+            self.$form.find('.variations select').each(function() {
+                var name = $(this).data('attribute_name') || $(this).attr('name');
+                chosen[ name ] = $(this).val() || '';
+            });
+
+            self.$swatches.each(function() {
+
+                var $select = $(this).prev().find('select');
+                var name = $select.data('attribute_name') || $select.attr('name');
+
+                $(this).find('.swatch').each(function() {
+
+                    var value = String( $(this).attr('data-value') );
+                    var any = false, inStock = false, handled = false;
+
+                    for ( var i = 0; i < list.length && ! inStock; i++ ) {
+
+                        var v = list[ i ], attrs = v.attributes || {}, match = true;
+
+                        if ( v.variation_is_active === false ) {
+                            continue;
+                        }
+
+                        for ( var key in chosen ) {
+                            if ( key !== name && chosen[ key ] && attrs[ key ] && attrs[ key ] !== chosen[ key ] ) {
+                                match = false;
+                                break;
+                            }
+                        }
+
+                        if ( ! match || ( attrs[ name ] && attrs[ name ] !== value ) ) {
+                            continue;
+                        }
+
+                        any = true;
+
+                        if ( v.is_in_stock !== false ) {
+                            inStock = true;
+                        } else if ( v.xtfw_sold_out_action ) {
+                            handled = true;
+                        }
+                    }
+
+                    if ( any && ! inStock && ( hideOos || handled ) && ! $(this).hasClass('xt_woovs-disabled') ) {
+                        $(this).addClass('xt_woovs-soldout');
+                    }
+                });
+            });
         };
 
         self.events.onVariationFound = function(e, variation) {
@@ -485,5 +562,66 @@
 
         window.xt_woovs_init = init;
     });
+
+    /**
+     * Variation images through XT Framework's shared gallery (3.0.0.45), when any up-to-date XT
+     * plugin loaded it: the same crossfade and one precedence stack as XT Product Add-ons' option
+     * images, so a variation pick and an add-on pick never fight over the photo. Without the module,
+     * or on a page whose gallery it doesn't know, WooCommerce's own image update runs as before.
+     */
+    function xtWoovsSharedGallery() {
+
+        var gallery = ( window.xtfw && window.xtfw.gallery ) || ( window.xtfwModules && window.xtfwModules.gallery );
+        var original = $.fn.wc_variations_image_update;
+
+        if ( ! gallery || typeof gallery.show !== 'function' || typeof original !== 'function' || original.xtfwGallery ) {
+            return;
+        }
+
+        var shared = function( variation ) {
+
+            var $form = this;
+            var form = $form.get( 0 );
+            var image = variation && variation.image;
+
+            if ( ! form || ! $form.hasClass( 'xt_woovs-support' ) ) {
+                return original.apply( this, arguments );
+            }
+
+            if ( image && image.src && image.src.length > 1 ) {
+                gallery.show( form, {
+                    src: image.src,
+                    srcset: image.srcset || '',
+                    sizes: image.sizes || '',
+                    full: image.full_src,
+                    w: image.full_src_w,
+                    h: image.full_src_h,
+                    alt: image.alt || '',
+                    title: image.title || '',
+                    caption: image.caption || '',
+                    thumb: image.gallery_thumbnail_src
+                }, { source: 'variation' } ).then( function( done ) {
+                    if ( done ) {
+                        $form.data( 'xtfw-gallery', true );
+                    } else {
+                        original.call( $form, variation );
+                    }
+                } );
+            } else if ( $form.data( 'xtfw-gallery' ) ) {
+                gallery.restore( form, 'variation' );
+            } else {
+                original.call( $form, variation );
+            }
+
+            return this;
+        };
+
+        shared.xtfwGallery = true;
+        $.fn.wc_variations_image_update = shared;
+    }
+
+    $( function() {
+        xtWoovsSharedGallery();
+    } );
 
 })( jQuery, window );

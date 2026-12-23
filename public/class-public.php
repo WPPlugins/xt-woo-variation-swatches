@@ -62,10 +62,92 @@ class XT_Woo_Variation_Swatches_Public {
 
         add_filter('woocommerce_gallery_image_size', array( $this, 'woocommerce_gallery_image_size'), 10, 1);
 
+        // XT Framework 3.0.0.45 shared swatches and gallery: other XT plugins (Product Add-ons) follow
+        // these swatch settings and swap the photo the same way. Framework hooks only, no plugin calls.
+        add_filter('xtfw_swatch_profile', array( $this, 'swatch_profile'), 10, 1);
+        add_action('wp_enqueue_scripts', array( $this, 'enqueue_shared_gallery'), 20);
+
         // Pro builds add their storefront features from includes/pro (not in the free build).
         if (file_exists(dirname(__DIR__) . '/includes/pro/class-xt-woovs-pro-public.php')) {
             require_once dirname(__DIR__) . '/includes/pro/class-xt-woovs-pro-public.php';
             new XT_Woo_Variation_Swatches_Pro_Public($this, $this->core);
+        }
+    }
+
+    /**
+     * Publish the product-page swatch look as XT Framework's shared swatch profile, so add-on
+     * swatches (XT Product Add-ons) match the variation swatches exactly.
+     *
+     * @param array $profile Profile so far (empty when nobody leads).
+     * @return array
+     */
+    public function swatch_profile( $profile ) {
+
+        if ( ! empty( $profile['source'] ) || ! $this->enabled( 'single' ) ) {
+            return $profile;
+        }
+
+        $shapes = array(
+            'xt_woovs-round'        => 'circle',
+            'xt_woovs-round_corner' => 'rounded',
+            'xt_woovs-square'       => 'square',
+        );
+        $shape    = (string) xt_woovs_option( 'single_color_swatch_style', 'xt_woovs-round' );
+        $behavior = (string) xt_woovs_option( 'single_swatch_behavior', 'blur-cross' );
+        $tooltip  = (string) xt_woovs_option( 'single_color_swatch_tooltip', 'disabled' );
+        $url      = method_exists( $this->core, 'plugin_admin_url' ) ? $this->core->plugin_admin_url() . '#/settings' : '';
+
+        return array(
+            'source'          => 'xt-woo-variation-swatches',
+            'settings_url'    => $url,
+            'shape'           => isset( $shapes[ $shape ] ) ? $shapes[ $shape ] : 'circle',
+            'size'            => (int) xt_woovs_option( 'single_color_swatch_width', 50 ),
+            'border_width'    => 1,
+            // The shipped defaults (light grey, black) vanish on dark themes: send '' so the framework's
+            // theme-based colours apply; a colour the merchant chose is sent as is.
+            'border_color'    => self::own_colour( xt_woovs_option( 'single_color_swatch_border', '' ), array( '#dddddd', '#ddd', '#eaeaea' ) ),
+            'ring_color'      => self::own_colour( xt_woovs_option( 'single_color_swatch_border_selected', '' ), array( '#000000', '#000' ) ),
+            'ring_width'      => 2,
+            'ring_gap'        => 0,
+            'label_min_width' => (int) xt_woovs_option( 'single_label_swatch_min_width', 50 ),
+            'label_height'    => (int) xt_woovs_option( 'single_label_swatch_height', 30 ),
+            'label_bg'        => (string) xt_woovs_option( 'single_label_swatch_background', '' ),
+            'label_fg'        => (string) xt_woovs_option( 'single_label_swatch_color', '' ),
+            'tooltip'         => in_array( $tooltip, array( 'text', 'image' ), true ),
+            'tooltip_type'    => 'image' === $tooltip ? 'image' : 'text',
+            'disabled'        => 'hide' === $behavior ? 'hide' : ( 'blur' === $behavior ? 'blur' : 'cross' ),
+            'swap_animation'  => 'fade',
+        );
+    }
+
+    /**
+     * A colour setting for the shared swatch profile: '' (theme default) when unset or still one of
+     * the shipped defaults.
+     *
+     * @param mixed $value    Stored value.
+     * @param array $defaults Shipped defaults.
+     * @return string
+     */
+    private static function own_colour( $value, array $defaults ) {
+
+        $value = strtolower( trim( (string) $value ) );
+
+        return in_array( $value, $defaults, true ) ? '' : $value;
+    }
+
+    /**
+     * Variation images swap through XT Framework's shared gallery (same crossfade and precedence as
+     * other XT plugins' image swaps) on product pages, and in shop pages where Quick View opens
+     * products. Older frameworks don't have it: WooCommerce's own image update runs.
+     */
+    public function enqueue_shared_gallery() {
+
+        if ( ! function_exists( 'xtfw_enqueue_product_gallery' ) || ! function_exists( 'is_product' ) || ! $this->enabled( 'single' ) ) {
+            return;
+        }
+
+        if ( is_product() || ( function_exists( 'xt_woo_quick_view' ) && ( is_shop() || is_product_taxonomy() ) ) ) {
+            xtfw_enqueue_product_gallery();
         }
     }
 

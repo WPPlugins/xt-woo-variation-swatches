@@ -2,10 +2,10 @@
 Contributors: xplodedthemes
 Tags: variation swatches for woocommerce, variation swatches, color swatches, image swatches, label swatches
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.10.7
+Stable tag: 1.10.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,18 @@ This plugin works without any account or outside service. It contacts these serv
 * XplodedThemes news. The XT dashboard shows news that ships with the plugin. Only on sites whose administrator opted in to usage sharing (above), it also reads the latest list once a day from https://xplodedthemes.com/wp-json/xt/v1/announcements. That request sends no site or user data. [Privacy policy](https://xplodedthemes.com/privacy-policy/).
 
 == Changelog ==
+
+= 1.10.9 - 2026-12-22 =
+* Tweak: a lighter free version (an empty folder of the Pro version is no longer included)
+
+= 1.10.8 - 2026-12-22 =
+* New: XT Framework 3.0.0.51: the notices of every XT plugin now share one "XT Plugins" card at the top of the WordPress admin, with a count and the name of the plugin each one comes from. Each notice can be dismissed without a reload, and notices from WordPress and other plugins are unchanged
+* New: XT dashboard, Browse plugins lists every XT plugin with a link to its page; plugins on WordPress.org install from there in one click
+* New: Works with XT Waiting List (or any plugin that handles sold-out shoppers through XT Framework): sold-out options keep the disabled look (blur, or blur and cross) but stay clickable, so shoppers can pick them and sign up. With "Hide out of stock variations" on (Pro), such options stay on sale instead of hidden
+* Tweak: swatch borders follow the theme's text colour when left at their defaults, so they stay visible on dark themes
+* New: Works with XT Product Add-ons: add-on swatches on the same product take this plugin's swatch shape, size, border, selected colour, tooltip and disabled style, so variation and add-on swatches match
+* New: With XT Framework 3.0.0.45, a variation pick crossfades the product photo, and shares one image order with XT Product Add-ons' option images, so the two never fight over the photo. Without it, WooCommerce's own image change runs as before
+* Tweak: "Use images from attribute options as a variation image preview" is a Pro setting (only Pro acted on it); the free version no longer shows it
 
 = 1.10.7 - 2026-12-08 =
 * Security: XT Framework 3.0.0.43: the Plans and Pricing screen no longer acts on redirect messages posted by other websites (one could send the screen to any address, javascript: links included), and the plugin's admin screens now tell the browser to cut the link to a window from another site that opened them

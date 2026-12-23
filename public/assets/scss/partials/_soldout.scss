@@ -1,0 +1,60 @@
+// Sold out, but a plugin handles it (XT Waiting List's "Notify me", through XT Framework's sold-out
+// action contract), or "Hide out of stock variations" is on: the swatch looks disabled (the chosen
+// behaviour; "Hide" uses blur + cross so the option stays findable) yet stays clickable, so the
+// shopper can pick it and reach that plugin's form.
+.xt_woovs-swatches-wrap .xt_woovs-swatches .swatch.xt_woovs-soldout {
+	cursor: pointer;
+	pointer-events: auto;
+
+	img, span, input, label {
+		opacity: .4;
+		pointer-events: auto;
+	}
+
+	&.xt_woovs-selected img,
+	&.xt_woovs-selected span,
+	&.xt_woovs-selected input,
+	&.xt_woovs-selected label {
+		opacity: .6;
+	}
+}
+
+.xt_woovs-swatches-wrap:not(.xt_woovs-behavior-blur) .xt_woovs-swatches .swatch.xt_woovs-soldout {
+	&.swatch-image .swatch-inner,
+	&.swatch-color .swatch-inner,
+	&.swatch-label {
+		position: relative;
+		overflow: hidden;
+
+		&:before,
+		&:after {
+			content: " " !important;
+			position: absolute;
+			left: 0;
+			top: 50%;
+			width: 100%;
+			height: 1px;
+			margin: 0 !important;
+			padding: 0 !important;
+			border: 0;
+			background: red !important;
+			opacity: .7;
+			visibility: visible;
+			transform-origin: center;
+			pointer-events: none;
+			z-index: 0;
+		}
+
+		&:before {
+			transform: rotate(45deg);
+		}
+
+		&:after {
+			transform: rotate(-45deg);
+		}
+	}
+
+	&.radio-swatch label {
+		text-decoration: line-through;
+	}
+}

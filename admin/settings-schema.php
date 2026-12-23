@@ -180,41 +180,6 @@ $xt_schema = array(
 			'preview'   => array( 'mode' => 'reload', 'part' => 'single', 'state' => 'product' ),
 		),
 		array(
-			'id'      => 'single_attribute_image_preview',
-			'section' => 'single-swatch-general',
-			'label'   => __( 'Use images from attribute options as a variation image preview.', 'xt-woo-variation-swatches' ),
-			'type'    => 'toggle',
-			'codec'   => 'one-zero',
-			'default' => false,
-			'help'    => __( 'This could be useful if you have lot\'s of variations without images assigned to them. Instead of having to add an image for each variation, you can use the images that are already set within one of your Global or Custom attributes of type image.', 'xt-woo-variation-swatches' ),
-			'preview' => array( 'mode' => 'reload', 'part' => 'single', 'state' => 'product' ),
-		),
-		array(
-			'id'        => 'single_attribute_image_preview_attributes',
-			'section'   => 'single-swatch-general',
-			'label'     => __( 'Select Global Attributes', 'xt-woo-variation-swatches' ),
-			'type'      => 'collection',
-			'codec'     => 'xirki-repeater',
-			'fields'    => array(
-				array(
-					'id'           => 'attribute',
-					'label'        => __( 'Global Attribute', 'xt-woo-variation-swatches' ),
-					'type'         => 'select',
-					'options'      => 'xt_woovs_schema_image_attributes',
-					'translatable' => false,
-					'default'      => 'color',
-					'column'       => true,
-				),
-			),
-			'add_label' => __( 'Add global attribute', 'xt-woo-variation-swatches' ),
-			'default'   => array(),
-			'help'      => __( 'Select global attributes (image type) where their option images will be used as main image preview. If more than one attribute is available for a product, only the first one will be used.', 'xt-woo-variation-swatches' ),
-			'show_if'   => array(
-				array( 'single_attribute_image_preview', 'truthy' ),
-			),
-			'preview'   => array( 'mode' => 'reload', 'part' => 'single', 'state' => 'product' ),
-		),
-		array(
 			'id'      => 'single_enable_deselect',
 			'section' => 'single-swatch-general',
 			'label'   => __( 'Deselect on Click', 'xt-woo-variation-swatches' ),
@@ -525,6 +490,18 @@ if ( is_callable( array( '\XTFW\Settings\Schema', 'with_navigation' ) ) ) {
 		$xt_woovs_nav     = array(
 			'sections' => array_merge( $xt_woovs_nav['sections'], $xt_woovs_nav_pro['sections'] ),
 			'options'  => array_merge( $xt_woovs_nav['options'], $xt_woovs_nav_pro['options'] ),
+		);
+	}
+	// A group whose settings are all Pro (absent from the free build) is left out, not shown empty.
+	$xt_woovs_ids = array_flip( array_filter( array_map( static function ( $field ) { return is_array( $field ) && isset( $field['id'] ) ? (string) $field['id'] : ''; }, (array) ( $xt_schema['fields'] ?? array() ) ) ) );
+	foreach ( $xt_woovs_nav['sections'] as $xt_woovs_section => $xt_woovs_groups ) {
+		$xt_woovs_nav['sections'][ $xt_woovs_section ] = array_values(
+			array_filter(
+				(array) $xt_woovs_groups,
+				static function ( $group ) use ( $xt_woovs_ids ) {
+					return empty( $group['fields'] ) || array_intersect_key( array_flip( (array) $group['fields'] ), $xt_woovs_ids );
+				}
+			)
 		);
 	}
 	$xt_schema = \XTFW\Settings\Schema::with_navigation( $xt_schema, $xt_woovs_nav );
